@@ -3,15 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>한국표준정보협회 | 알림마당 - 공지사항</title>
+  <title>HanaBlast 하나블라스텍 | 화약 발파 설계·시공 및 소음·진동 자동화 계측</title>
 
-  <!-- Tailwind CSS CDN (별도 설치 없이 즉시 스타일 적용) -->
+  <!--
+  =============================================================================
+  [사용자 수정 안내]
+  1. 이 파일(index.html) 하나만으로 GitHub Pages에 바로 업로드해 배포할 수 있습니다.
+  2. 업체명, 대표전화, 주소, 사업자번호를 바꾸려면 아래 코드에서 '(주)대한발파계측기술' 또는
+     '02-1234-5678'을 검색해 실제 정보로 수정한 뒤 커밋(Commit)하세요.
+  =============================================================================
+  -->
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Noto Sans KR & Inter (한국형 공공기관/협회 표준 가독성 폰트) -->
+  <!-- Google Fonts: Noto Sans KR & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome 아이콘 CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -27,8 +36,7 @@
             brand: {
               navy: '#0f2c59',
               blue: '#1d4ed8',
-              sky: '#eff6ff',
-              border: '#d1d5db',
+              accent: '#d97706',
               light: '#f8fafc'
             }
           }
@@ -38,7 +46,6 @@
   </script>
 
   <style>
-    /* 커스텀 스크롤바 및 테이블 세부 스타일 보완 */
     body {
       font-family: 'Noto Sans KR', 'Inter', sans-serif;
       color: #1e293b;
@@ -46,7 +53,7 @@
       word-break: keep-all;
     }
 
-    /* 한국형 기관 게시판 테이블 상단 굵은 네이비 라인 */
+    /* 한국형 공공·협회 표준 테이블 상단 라인 */
     .bbs-table {
       border-top: 2px solid #0f2c59;
     }
@@ -58,39 +65,52 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
-    /* 모달 및 드롭다운 애니메이션 */
+    /* 카드 호버 시 이미지 줌 효과 */
+    .photo-card-img {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .photo-card:hover .photo-card-img {
+      transform: scale(1.06);
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
+      animation: fadeIn 0.25s ease-out forwards;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-white text-slate-800">
 
   <!-- =====================================================================
-       1. 최상단 유틸리티 바 (Top Utility Bar)
+       1. 최상단 유틸리티 바 (Top Utility Bar - sls.or.kr/_bbs 스타일)
        ===================================================================== -->
   <div class="bg-slate-100 border-b border-slate-200 text-xs text-slate-600">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
       <div class="hidden sm:flex items-center space-x-2 text-slate-500">
-        <span class="inline-block w-2 h-2 rounded-full bg-blue-700"></span>
-        <span>공식 정보포털 및 통합 게시판 서비스</span>
+        <span class="inline-block w-2 h-2 rounded-full bg-[#0f2c59]"></span>
+        <span>건설현장 화약 발파 설계·시공 및 소음·진동 자동화 계측 전문기업</span>
       </div>
-      <div class="flex items-center space-x-4 ml-auto">
-        <button type="button" onclick="resetToHome()" class="hover:text-blue-800 transition flex items-center gap-1">
-          <i class="fa-solid fa-house text-[11px]"></i> 홈
+      <div class="flex items-center space-x-3 sm:space-x-4 ml-auto">
+        <button type="button" onclick="showOverview()" class="hover:text-[#0f2c59] font-medium transition flex items-center gap-1">
+          <i class="fa-solid fa-house text-[11px]"></i> 메인(전체분야)
         </button>
         <span class="text-slate-300">|</span>
-        <button type="button" onclick="openModal('loginModal')" class="hover:text-blue-800 transition flex items-center gap-1">
-          <i class="fa-solid fa-lock text-[11px]"></i> 관리자 로그인
+        <button type="button" onclick="openModal('consultModal')" class="hover:text-[#0f2c59] font-medium transition flex items-center gap-1">
+          <i class="fa-solid fa-phone-volume text-[11px]"></i> 기술·견적 문의
         </button>
         <span class="text-slate-300">|</span>
-        <button type="button" onclick="openModal('sitemapModal')" class="hover:text-blue-800 transition flex items-center gap-1">
-          <i class="fa-solid fa-sitemap text-[11px]"></i> 사이트맵
+        <button type="button" onclick="openModal('sitemapModal')" class="hover:text-[#0f2c59] font-medium transition flex items-center gap-1">
+          <i class="fa-solid fa-sitemap text-[11px]"></i> 전체메뉴
         </button>
       </div>
     </div>
@@ -98,48 +118,46 @@
 
   <!-- =====================================================================
        2. 메인 헤더 및 GNB (Global Navigation Bar)
-       ※ 기관명 및 로고 텍스트는 아래 주석 부분을 수정하세요.
+       ※ [수정 포인트 1] 아래 업체명과 영문 표기를 실제 상호로 변경하세요.
        ===================================================================== -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
 
-        <!-- [수정 포인트 1] 기관명 / 로고 영역 -->
-        <a href="javascript:void(0)" onclick="resetToHome()" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-lg bg-[#0f2c59] text-white flex items-center justify-center shadow-sm group-hover:bg-blue-800 transition">
-            <i class="fa-solid fa-building-columns text-xl"></i>
+        <!-- 업체 로고 및 상호 -->
+        <a href="javascript:void(0)" onclick="showOverview()" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-lg bg-[#0f2c59] text-white flex items-center justify-center shadow-sm group-hover:bg-blue-900 transition">
+            <i class="fa-solid fa-wave-square text-xl"></i>
           </div>
           <div>
-            <!-- 기관 국문 명칭 -->
-            <span id="siteOrgName" class="block text-xl sm:text-2xl font-bold tracking-tight text-[#0f2c59]">
-              한국표준정보협회
+            <span class="block text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f2c59]">
+              (주)대한발파계측기술
             </span>
-            <!-- 기관 영문 서브 명칭 -->
-            <span id="siteOrgSubName" class="block text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-              KOREA STANDARD INFORMATION ASSOCIATION
+            <span class="block text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              BLASTING ENGINEERING &amp; AUTOMATED MONITORING
             </span>
           </div>
         </a>
 
-        <!-- 데스크톱 메인 메뉴 (GNB) -->
-        <nav class="hidden lg:flex items-center space-x-1" aria-label="주 메뉴">
-          <button type="button" onclick="switchTopMenu('기관소개', '인사말')" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
-            기관소개
+        <!-- 데스크톱 5대 핵심 GNB 메뉴 -->
+        <nav class="hidden lg:flex items-center space-x-1" aria-label="5대 핵심 사업 메뉴">
+          <button type="button" onclick="showOverview()" data-gnb="overview" class="gnb-btn px-3.5 py-2.5 rounded-lg text-[15px] font-bold text-[#0f2c59] bg-blue-50 transition">
+            전체분야
           </button>
-          <button type="button" onclick="switchTopMenu('주요사업', '정책연구·지원')" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
-            주요사업
+          <button type="button" onclick="openServiceDetail('blasting')" data-gnb="blasting" class="gnb-btn px-3.5 py-2.5 rounded-lg text-[15px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            화약 발파
           </button>
-          <button type="button" onclick="switchCategory('notice')" data-gnb="notice" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-bold text-[#0f2c59] bg-blue-50/80 transition">
-            공지사항
+          <button type="button" onclick="openServiceDetail('construction')" data-gnb="construction" class="gnb-btn px-3.5 py-2.5 rounded-lg text-[15px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            시공
           </button>
-          <button type="button" onclick="switchCategory('archive')" data-gnb="archive" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
-            자료실
+          <button type="button" onclick="openServiceDetail('testblast')" data-gnb="testblast" class="gnb-btn px-3.5 py-2.5 rounded-lg text-[15px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            시험발파
           </button>
-          <button type="button" onclick="switchCategory('press')" data-gnb="press" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
-            정보마당
+          <button type="button" onclick="openServiceDetail('monitoring')" data-gnb="monitoring" class="gnb-btn px-3.5 py-2.5 rounded-lg text-[15px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            소음진동 자동화 계측
           </button>
-          <button type="button" onclick="switchCategory('faq')" data-gnb="faq" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
-            참여마당
+          <button type="button" onclick="openServiceDetail('survey')" data-gnb="survey" class="gnb-btn px-3.5 py-2.5 rounded-lg text-[15px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            인접건물 사전조사
           </button>
         </nav>
 
@@ -148,7 +166,7 @@
           <button type="button" onclick="openModal('sitemapModal')" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-[#0f2c59] transition" title="전체메뉴">
             <i class="fa-solid fa-bars text-lg"></i>
           </button>
-          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition" aria-label="모바일 메뉴 열기">
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition" aria-label="모바일 메뉴 열기">
             <i class="fa-solid fa-bars text-xl"></i>
           </button>
         </div>
@@ -158,13 +176,12 @@
     <!-- 모바일 드롭다운 메뉴 -->
     <div id="mobileMenuPanel" class="hidden lg:hidden bg-white border-t border-slate-200 shadow-lg">
       <div class="px-4 py-3 space-y-1">
-        <button type="button" onclick="switchTopMenu('기관소개', '인사말'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">기관소개</button>
-        <button type="button" onclick="switchTopMenu('주요사업', '정책연구·지원'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">주요사업</button>
-        <button type="button" onclick="switchCategory('notice'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-semibold text-[#0f2c59] bg-blue-50">공지사항</button>
-        <button type="button" onclick="switchCategory('press'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">보도자료</button>
-        <button type="button" onclick="switchCategory('archive'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">자료실</button>
-        <button type="button" onclick="switchCategory('forms'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">서식다운로드</button>
-        <button type="button" onclick="switchCategory('faq'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">FAQ (자주묻는질문)</button>
+        <button type="button" onclick="showOverview(); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-lg font-bold text-[#0f2c59] bg-blue-50">전체 사업분야 (사진 메뉴)</button>
+        <button type="button" onclick="openServiceDetail('blasting'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">1. 화약 발파 (설계·화약류 관리)</button>
+        <button type="button" onclick="openServiceDetail('construction'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">2. 시공 (암반 굴착·터널·토목 발파)</button>
+        <button type="button" onclick="openServiceDetail('testblast'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">3. 시험발파 (진동추정식·회귀분석)</button>
+        <button type="button" onclick="openServiceDetail('monitoring'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">4. 소음진동 자동화 계측</button>
+        <button type="button" onclick="openServiceDetail('survey'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">5. 인접건물 사전조사</button>
       </div>
     </div>
   </header>
@@ -172,379 +189,307 @@
   <!-- =====================================================================
        3. 서브 비주얼 배너 & 브레드크럼 (Sub Visual Banner & Breadcrumb)
        ===================================================================== -->
-  <section class="relative bg-gradient-to-r from-[#0b2246] via-[#0f2c59] to-[#1e40af] text-white overflow-hidden">
-    <!-- 배경 기하학적 패턴 장식 -->
+  <section class="relative bg-gradient-to-r from-[#091b3a] via-[#0f2c59] to-[#1e3a8a] text-white overflow-hidden">
+    <!-- 배경 공학 그리드 패턴 -->
     <div class="absolute inset-0 opacity-10 pointer-events-none">
       <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+          <pattern id="eng-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="white" stroke-width="1"/>
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+        <rect width="100%" height="100%" fill="url(#eng-grid)" />
       </svg>
     </div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md bg-white/15 text-blue-100 text-xs font-medium tracking-wide mb-2">
-            INFORMATION &amp; NOTICE PORTAL
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/15 text-blue-100 text-xs font-semibold tracking-wide mb-2">
+            <i class="fa-solid fa-helmet-safety"></i> SPECIALIZED BLASTING &amp; INSTRUMENTATION
           </span>
-          <h1 id="bannerSectionTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">
-            알림마당
+          <h1 id="bannerMainTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            주요 사업분야 안내
           </h1>
-          <p id="bannerSectionDesc" class="mt-1.5 text-sm sm:text-base text-blue-100/90">
-            기관의 주요 소식과 공지사항, 표준 자료 및 안내 문서를 신속하게 전해드립니다.
+          <p id="bannerSubDesc" class="mt-1.5 text-sm sm:text-base text-blue-100/90 max-w-2xl">
+            화약 발파 설계·시공부터 시험발파, 실시간 소음·진동 자동화 계측, 인접건물 사전조사까지 원스톱 엔지니어링 솔루션을 제공합니다.
           </p>
         </div>
 
         <!-- 현재 위치 경로 (Breadcrumb) -->
-        <nav aria-label="현재 위치" class="inline-flex items-center flex-wrap gap-2 text-xs sm:text-sm bg-black/20 backdrop-blur-xs px-3.5 py-2 rounded-lg border border-white/10">
-          <a href="javascript:void(0)" onclick="resetToHome()" class="text-blue-200 hover:text-white transition flex items-center gap-1">
+        <nav aria-label="현재 위치" class="inline-flex items-center flex-wrap gap-2 text-xs sm:text-sm bg-black/25 px-3.5 py-2 rounded-lg border border-white/15 self-start md:self-auto">
+          <button type="button" onclick="showOverview()" class="text-blue-200 hover:text-white transition flex items-center gap-1">
             <i class="fa-solid fa-house text-xs"></i> 홈
-          </a>
+          </button>
           <i class="fa-solid fa-chevron-right text-[10px] text-blue-300/70"></i>
-          <span id="breadcrumbParent" class="text-blue-100">알림마당</span>
+          <span class="text-blue-100">사업분야</span>
           <i class="fa-solid fa-chevron-right text-[10px] text-blue-300/70"></i>
-          <span id="breadcrumbCurrent" class="font-semibold text-white">공지사항</span>
+          <span id="breadcrumbCurrent" class="font-bold text-white">전체분야 한눈에 보기</span>
         </nav>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       4. 2단 레이아웃 본문 (좌측 LNB 사이드바 + 우측 메인 게시판)
+       4. 2단 레이아웃 본문 (좌측 LNB 사이드바 + 우측 메인 콘텐츠)
        ===================================================================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11">
     <div class="flex flex-col lg:flex-row gap-8">
 
-      <!-- [좌측 LNB 사이드바] -->
+      <!-- [좌측 LNB 사이드바 - sls.or.kr/_bbs 표준 2단 구조] -->
       <aside class="w-full lg:w-64 shrink-0">
         <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-          <!-- LNB 상단 타이틀 박스 -->
-          <div class="bg-[#0f2c59] text-white px-5 py-6">
-            <p class="text-xs text-blue-200 uppercase tracking-wider mb-1">COMMUNITY</p>
-            <h2 id="lnbMainTitle" class="text-xl font-bold">알림마당</h2>
+          <div class="bg-[#0f2c59] text-white px-5 py-5">
+            <p class="text-[11px] text-blue-200 uppercase tracking-widest mb-1">BUSINESS AREAS</p>
+            <h2 class="text-xl font-bold">5대 핵심 사업분야</h2>
           </div>
 
-          <!-- LNB 하위 메뉴 리스트 -->
           <ul id="lnbMenuList" class="divide-y divide-slate-100">
             <li>
-              <button type="button" onclick="switchCategory('notice')" data-lnb="notice" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-bold text-[#0f2c59] bg-blue-50/70 border-l-4 border-[#0f2c59] transition">
-                <span>공지사항</span>
-                <i class="fa-solid fa-chevron-right text-xs"></i>
+              <button type="button" onclick="showOverview()" data-lnb="overview" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-bold text-[#0f2c59] bg-blue-50/80 border-l-4 border-[#0f2c59] transition">
+                <span>전체분야 (사진 메뉴)</span>
+                <i class="fa-solid fa-grid-2 text-xs"></i>
               </button>
             </li>
             <li>
-              <button type="button" onclick="switchCategory('press')" data-lnb="press" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
-                <span>보도자료</span>
+              <button type="button" onclick="openServiceDetail('blasting')" data-lnb="blasting" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
+                <span>1. 화약 발파</span>
                 <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
               </button>
             </li>
             <li>
-              <button type="button" onclick="switchCategory('archive')" data-lnb="archive" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
-                <span>자료실</span>
+              <button type="button" onclick="openServiceDetail('construction')" data-lnb="construction" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
+                <span>2. 시공</span>
                 <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
               </button>
             </li>
             <li>
-              <button type="button" onclick="switchCategory('forms')" data-lnb="forms" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
-                <span>서식다운로드</span>
+              <button type="button" onclick="openServiceDetail('testblast')" data-lnb="testblast" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
+                <span>3. 시험발파</span>
                 <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
               </button>
             </li>
             <li>
-              <button type="button" onclick="switchCategory('faq')" data-lnb="faq" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
-                <span>FAQ</span>
+              <button type="button" onclick="openServiceDetail('monitoring')" data-lnb="monitoring" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
+                <span>4. 소음진동 자동화 계측</span>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openServiceDetail('survey')" data-lnb="survey" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
+                <span>5. 인접건물 사전조사</span>
                 <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
               </button>
             </li>
           </ul>
         </div>
 
-        <!-- 좌측 하단 고객센터 / 문의 안내 배너 -->
+        <!-- 좌측 기술상담 및 현장지원 안내 박스 -->
         <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-5">
-          <div class="flex items-center gap-2.5 text-[#0f2c59] font-bold text-sm mb-2">
+          <div class="flex items-center gap-2 text-[#0f2c59] font-bold text-sm mb-2">
             <i class="fa-solid fa-headset text-base"></i>
-            <span>안내 및 문의처</span>
+            <span>발파·계측 기술상담센터</span>
           </div>
-          <p class="text-xl font-bold text-slate-900 tracking-tight">02-1234-5678</p>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-            평일 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00)<br />
-            주말 및 법정공휴일 휴무
+          <p class="text-xl font-extrabold text-slate-900 tracking-tight">02-1234-5678</p>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            화약류 사용허가·발파설계·자동화계측기 임대 및 현장 설치 신속 상담
           </p>
+          <button type="button" onclick="openModal('consultModal')" class="mt-3.5 w-full py-2.5 rounded-lg bg-[#0f2c59] text-white text-xs font-semibold hover:bg-blue-900 transition">
+            온라인 기술·견적 문의
+          </button>
         </div>
       </aside>
 
       <!-- [우측 메인 콘텐츠 영역] -->
       <div class="flex-1 min-w-0">
 
-        <!-- 우측 콘텐츠 헤더 타이틀 -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-4 mb-6 gap-2">
-          <div>
-            <h3 id="contentPageTitle" class="text-2xl font-bold text-slate-900">공지사항</h3>
-            <p id="contentPageSubtitle" class="text-sm text-slate-500 mt-1">
-              협회의 주요 공지 및 사업 안내 게시물을 확인하실 수 있습니다.
-            </p>
-          </div>
-          <div class="flex items-center gap-2 self-start sm:self-auto">
-            <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition flex items-center gap-1.5">
-              <i class="fa-solid fa-print"></i> 인쇄
-            </button>
-          </div>
-        </div>
-
         <!-- ===============================================================
-             VIEW 1: 정적 안내 페이지 뷰 (기관소개 / 주요사업 클릭 시 표시)
+             VIEW A: 메인 전체분야 대형 사진 카드 뷰 (Overview View)
              =============================================================== -->
-        <div id="staticInfoView" class="hidden animate-fade-in">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8">
-            <div class="flex items-center gap-3 mb-4">
-              <span class="px-3 py-1 rounded-full bg-[#0f2c59] text-white text-xs font-semibold" id="staticBadge">기관안내</span>
-              <h4 class="text-xl font-bold text-slate-900" id="staticHeading">인사말 및 설립목적</h4>
-            </div>
-            <div id="staticBody" class="space-y-4 text-slate-700 leading-relaxed text-[15px]">
-              <p>
-                안녕하십니까. <strong>한국표준정보협회</strong> 홈페이지를 방문해 주신 여러분을 진심으로 환영합니다.
-              </p>
-              <p>
-                본 기관은 산업 표준화, 정보 교류 촉진, 전문 인력 양성 및 정책 연구를 통해 국가 경쟁력 강화와 회원사의 지속 가능한 발전에 기여하고자 설립되었습니다.
-              </p>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                <div class="bg-white p-4 rounded-lg border border-slate-200">
-                  <div class="text-[#0f2c59] font-bold mb-1"><i class="fa-solid fa-check-circle mr-1"></i> 표준 연구·보급</div>
-                  <p class="text-xs text-slate-500">분야별 기술 표준 가이드라인 제정 및 실무 지침 보급</p>
-                </div>
-                <div class="bg-white p-4 rounded-lg border border-slate-200">
-                  <div class="text-[#0f2c59] font-bold mb-1"><i class="fa-solid fa-check-circle mr-1"></i> 교육·자격 지원</div>
-                  <p class="text-xs text-slate-500">실무 전문가 양성을 위한 정기 세미나 및 교육과정 운영</p>
-                </div>
-                <div class="bg-white p-4 rounded-lg border border-slate-200">
-                  <div class="text-[#0f2c59] font-bold mb-1"><i class="fa-solid fa-check-circle mr-1"></i> 정보 네트워크</div>
-                  <p class="text-xs text-slate-500">산·학·연 협력 네트워크 구축 및 최신 동향 자료 제공</p>
-                </div>
-              </div>
-            </div>
-            <div class="mt-6 pt-5 border-t border-slate-200 flex justify-end">
-              <button type="button" onclick="switchCategory('notice')" class="px-4 py-2 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition">
-                공지사항 게시판으로 이동
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===============================================================
-             VIEW 2: 게시판 목록 뷰 (List View)
-             =============================================================== -->
-        <div id="boardListView" class="animate-fade-in">
-
-          <!-- 상단 검색 바 & 총 게시물 수 -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div class="text-sm text-slate-600 flex items-center gap-2">
-              <span>총 <strong id="totalCountText" class="text-[#0f2c59] font-bold">0</strong>건</span>
-              <span class="text-slate-300">|</span>
-              <span>현재 페이지 <strong id="currentPageText" class="text-slate-800">1</strong> / <span id="totalPageText">1</span></span>
-            </div>
-
-            <form id="searchForm" onsubmit="handleSearch(event)" class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
-              <select id="searchType" aria-label="검색 조건" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:border-[#0f2c59]">
-                <option value="all">전체</option>
-                <option value="title">제목</option>
-                <option value="content">내용</option>
-                <option value="author">작성자</option>
-              </select>
-              <input
-                type="text"
-                id="searchKeyword"
-                placeholder="검색어를 입력하세요"
-                class="flex-1 sm:w-56 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#0f2c59]"
-              />
-              <button type="submit" class="px-4 py-2 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition shrink-0 flex items-center gap-1.5">
-                <i class="fa-solid fa-magnifying-glass text-xs"></i> 검색
-              </button>
-              <button type="button" id="resetSearchBtn" onclick="resetSearch()" class="hidden px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-600 text-sm hover:bg-slate-100 transition shrink-0">
-                초기화
-              </button>
-            </form>
-          </div>
-
-          <!-- 표준 한국형 게시판 테이블 -->
-          <div class="overflow-x-auto rounded-lg border-b border-slate-200">
-            <table class="bbs-table w-full text-sm text-left border-collapse">
-              <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
-                <tr>
-                  <th scope="col" class="py-3.5 px-3 text-center w-16">번호</th>
-                  <th scope="col" class="py-3.5 px-4">제목</th>
-                  <th scope="col" class="py-3.5 px-3 text-center w-16 hidden sm:table-cell">첨부</th>
-                  <th scope="col" class="py-3.5 px-3 text-center w-28 hidden md:table-cell">작성자</th>
-                  <th scope="col" class="py-3.5 px-3 text-center w-28">등록일</th>
-                  <th scope="col" class="py-3.5 px-3 text-center w-20 hidden sm:table-cell">조회</th>
-                </tr>
-              </thead>
-              <tbody id="boardTableBody" class="divide-y divide-slate-200 bg-white">
-                <!-- JavaScript로 게시글 행이 렌더링됩니다 -->
-              </tbody>
-            </table>
-          </div>
-
-          <!-- 하단 버튼 영역 (글쓰기 테스트 & 로컬 데이터 초기화) -->
-          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-            <button type="button" onclick="resetLocalPosts()" class="px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-500 hover:bg-slate-50 transition" title="브라우저에 임시 저장된 테스트 글을 초기 상태로 되돌립니다">
-              <i class="fa-solid fa-rotate-left mr-1"></i> 초기 샘플 데이터 복원
-            </button>
-
-            <button type="button" onclick="openWriteView()" class="px-5 py-2.5 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition shadow-xs flex items-center gap-2">
-              <i class="fa-solid fa-pen-to-square"></i> 글쓰기 (테스트)
-            </button>
-          </div>
-
-          <!-- 페이지네이션 (Pagination) -->
-          <nav aria-label="페이지 탐색" class="mt-6 flex justify-center">
-            <ul id="paginationContainer" class="inline-flex items-center space-x-1">
-              <!-- JavaScript로 페이지 번호 버튼이 렌더링됩니다 -->
-            </ul>
-          </nav>
-        </div>
-
-        <!-- ===============================================================
-             VIEW 3: 게시글 상세 보기 뷰 (Detail View)
-             =============================================================== -->
-        <div id="boardDetailView" class="hidden animate-fade-in">
-          <div class="border-t-2 border-[#0f2c59] border-b border-slate-300 bg-white">
-            <!-- 상세 헤더 (제목 및 메타 정보) -->
-            <div class="bg-slate-50/80 px-5 py-5 border-b border-slate-200">
-              <div class="flex items-center gap-2 mb-2">
-                <span id="detailBadge" class="hidden px-2 py-0.5 rounded text-xs font-bold bg-[#0f2c59] text-white">공지</span>
-                <span id="detailCategoryTag" class="px-2.5 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-semibold">공지사항</span>
-              </div>
-              <h4 id="detailTitle" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
-                게시글 제목 영역
-              </h4>
-              <div class="mt-3 pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-slate-500">
-                <span><strong class="text-slate-700 font-medium">작성자:</strong> <span id="detailAuthor">관리자</span></span>
-                <span><strong class="text-slate-700 font-medium">등록일:</strong> <span id="detailDate">2026-12-01</span></span>
-                <span><strong class="text-slate-700 font-medium">조회수:</strong> <span id="detailViews">0</span></span>
-              </div>
-            </div>
-
-            <!-- 첨부파일 영역 -->
-            <div id="detailAttachmentBox" class="hidden px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-sm">
-              <div class="flex items-center gap-2 text-slate-700">
-                <i class="fa-solid fa-paperclip text-blue-700"></i>
-                <span class="font-medium">첨부파일:</span>
-                <span id="detailFileName" class="text-slate-600 underline">안내문_2026.pdf</span>
-              </div>
-              <button type="button" onclick="simulateDownload()" class="px-3 py-1 rounded-md bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-800 border border-slate-200 text-xs font-medium transition flex items-center gap-1.5">
-                <i class="fa-solid fa-download"></i> 다운로드
-              </button>
-            </div>
-
-            <!-- 본문 내용 영역 -->
-            <div id="detailContent" class="px-5 py-8 min-h-[240px] text-[15px] text-slate-800 leading-relaxed whitespace-pre-line">
-              본문 내용이 여기에 표시됩니다.
-            </div>
-          </div>
-
-          <!-- 이전글 / 다음글 네비게이션 -->
-          <div class="mt-6 border-t border-b border-slate-200 divide-y divide-slate-200 text-sm">
-            <div class="flex items-center px-4 py-3 bg-white hover:bg-slate-50 transition">
-              <span class="w-24 shrink-0 font-semibold text-slate-600 flex items-center gap-1.5">
-                <i class="fa-solid fa-chevron-up text-xs text-slate-400"></i> 이전글
-              </span>
-              <button type="button" id="prevPostBtn" class="text-left text-slate-700 hover:text-[#0f2c59] line-clamp-1">
-                이전 게시글이 없습니다.
-              </button>
-            </div>
-            <div class="flex items-center px-4 py-3 bg-white hover:bg-slate-50 transition">
-              <span class="w-24 shrink-0 font-semibold text-slate-600 flex items-center gap-1.5">
-                <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i> 다음글
-              </span>
-              <button type="button" id="nextPostBtn" class="text-left text-slate-700 hover:text-[#0f2c59] line-clamp-1">
-                다음 게시글이 없습니다.
-              </button>
-            </div>
-          </div>
-
-          <!-- 하단 목록으로 / 삭제 버튼 -->
-          <div class="mt-6 flex items-center justify-between">
-            <button type="button" id="deletePostBtn" onclick="deleteCurrentPost()" class="px-4 py-2 rounded-lg border border-red-200 text-red-600 text-sm font-medium hover:bg-red-50 transition">
-              <i class="fa-solid fa-trash-can mr-1"></i> 삭제
-            </button>
-            <button type="button" onclick="backToList()" class="px-6 py-2.5 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition">
-              목록으로
-            </button>
-          </div>
-        </div>
-
-        <!-- ===============================================================
-             VIEW 4: 글쓰기 폼 뷰 (Write View - localStorage 로컬 테스트 지원)
-             =============================================================== -->
-        <div id="boardWriteView" class="hidden animate-fade-in">
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-5 text-xs sm:text-sm text-amber-900 flex items-start gap-2.5">
-            <i class="fa-solid fa-circle-info mt-0.5 text-amber-600"></i>
+        <div id="overviewSection" class="animate-fade-in">
+          <!-- 상단 타이틀 바 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-4 mb-6 gap-2">
             <div>
-              <strong>GitHub Pages 정적 호스팅 안내:</strong> 현재 작성하는 게시물은 사용 중인 브라우저(<code>localStorage</code>)에 임시 저장되어 화면과 기능을 즉시 테스트할 수 있습니다. 모든 방문자에게 영구 공개하려면 <code>index.html</code> 하단의 <code>INITIAL_POSTS</code> 배열에 데이터를 추가해 커밋하세요.
+              <h2 class="text-2xl font-bold text-slate-900">5대 핵심 사업분야</h2>
+              <p class="text-sm text-slate-500 mt-1">
+                아래 각 분야의 <strong>사진 카드를 클릭</strong>하시면 상세 공법 설명, 현장 적용 사진 및 관련 실적 자료를 확인하실 수 있습니다.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f2c59] bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 self-start sm:self-auto">
+              <i class="fa-solid fa-hand-pointer"></i> 사진을 클릭하여 상세페이지 이동
+            </span>
+          </div>
+
+          <!-- 5대 핵심 메뉴 대형 사진 카드 그리드 -->
+          <div id="photoCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- JavaScript로 5개 대형 사진 카드가 렌더링됩니다 -->
+          </div>
+
+          <!-- 하단 통합 기술자료·시공실적 게시판 요약 (sls.or.kr/_bbs 테이블 스타일 유지) -->
+          <div class="mt-12">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-5 bg-[#0f2c59] rounded-full"></span>
+                <h3 class="text-lg font-bold text-slate-900">분야별 주요 시공·계측 기술자료 및 실적현황</h3>
+              </div>
+              <span class="text-xs text-slate-500">제목을 클릭하면 상세 내용을 볼 수 있습니다</span>
+            </div>
+
+            <div class="overflow-x-auto rounded-lg border-b border-slate-200">
+              <table class="bbs-table w-full text-sm text-left border-collapse">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
+                  <tr>
+                    <th scope="col" class="py-3 px-3 text-center w-14">번호</th>
+                    <th scope="col" class="py-3 px-3 text-center w-36">분야</th>
+                    <th scope="col" class="py-3 px-4">제목</th>
+                    <th scope="col" class="py-3 px-3 text-center w-28 hidden sm:table-cell">등록일</th>
+                    <th scope="col" class="py-3 px-3 text-center w-20 hidden md:table-cell">조회</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewBoardBody" class="divide-y divide-slate-200 bg-white">
+                  <!-- JavaScript로 렌더링 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW B: 각 분야별 상세 페이지 뷰 (Dedicated Sub-Page View)
+             =============================================================== -->
+        <div id="detailSection" class="hidden animate-fade-in">
+
+          <!-- 상단 뒤로가기 및 분야 타이틀 헤더 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-4 mb-6 gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span id="detailStepBadge" class="px-2.5 py-0.5 rounded bg-[#0f2c59] text-white text-xs font-bold">PART 01</span>
+                <span id="detailEngTag" class="text-xs font-semibold text-blue-700 uppercase tracking-wider">EXPLOSIVE BLASTING</span>
+              </div>
+              <h2 id="detailPageTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900">화약 발파</h2>
+            </div>
+
+            <div class="flex items-center gap-2 self-start sm:self-auto">
+              <button type="button" onclick="showOverview()" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 hover:text-[#0f2c59] transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left text-xs"></i> 전체 메뉴(사진)로 돌아가기
+              </button>
             </div>
           </div>
 
-          <form id="writePostForm" onsubmit="submitNewPost(event)" class="border-t-2 border-[#0f2c59] bg-white">
-            <div class="divide-y divide-slate-200 border-b border-slate-200">
-              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-center gap-2">
-                <label for="postCategory" class="text-sm font-semibold text-slate-700">게시판 구분</label>
-                <div class="sm:col-span-3">
-                  <select id="postCategory" class="w-full sm:w-60 px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59]">
-                    <option value="notice">공지사항</option>
-                    <option value="press">보도자료</option>
-                    <option value="archive">자료실</option>
-                    <option value="forms">서식다운로드</option>
-                    <option value="faq">FAQ</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-center gap-2">
-                <label for="postAuthor" class="text-sm font-semibold text-slate-700">작성자 <span class="text-red-500">*</span></label>
-                <div class="sm:col-span-3 flex flex-wrap items-center gap-4">
-                  <input type="text" id="postAuthor" required value="사무국 관리자" class="w-full sm:w-60 px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59]" />
-                  <label class="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
-                    <input type="checkbox" id="postIsNotice" class="rounded border-slate-300 text-[#0f2c59] focus:ring-[#0f2c59]" />
-                    <span>상단 공지 고정</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-center gap-2">
-                <label for="postTitle" class="text-sm font-semibold text-slate-700">제목 <span class="text-red-500">*</span></label>
-                <div class="sm:col-span-3">
-                  <input type="text" id="postTitle" required placeholder="게시글 제목을 입력하세요" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59]" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-center gap-2">
-                <label for="postAttachment" class="text-sm font-semibold text-slate-700">첨부파일명 (선택)</label>
-                <div class="sm:col-span-3">
-                  <input type="text" id="postAttachment" placeholder="예: 2026년_사업안내서.pdf (파일명 입력 시 첨부 아이콘 표시)" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59]" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-start gap-2">
-                <label for="postContent" class="text-sm font-semibold text-slate-700 pt-2">내용 <span class="text-red-500">*</span></label>
-                <div class="sm:col-span-3">
-                  <textarea id="postContent" rows="8" required placeholder="게시글 본문 내용을 입력하세요" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59] leading-relaxed"></textarea>
-                </div>
+          <!-- 1. 대표 대형 히어로 사진 + 핵심 요약 오버레이 -->
+          <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 mb-8">
+            <div class="relative h-64 sm:h-80 md:h-96 w-full overflow-hidden">
+              <img
+                id="detailHeroImg"
+                src=""
+                alt=""
+                class="w-full h-full object-cover opacity-90"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/35 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white">
+                <p id="detailHeroCaption" class="text-xs sm:text-sm text-blue-200 font-medium mb-1.5">
+                  현장 적용 이미지
+                </p>
+                <h3 id="detailHeroHeadline" class="text-lg sm:text-2xl font-bold leading-snug">
+                  안전하고 정밀한 암반 제어발파 설계 및 화약류 통합 관리
+                </h3>
               </div>
             </div>
+          </div>
 
-            <div class="mt-6 flex items-center justify-end gap-2">
-              <button type="button" onclick="backToList()" class="px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition">
-                취소
-              </button>
-              <button type="submit" class="px-6 py-2.5 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition">
-                등록하기
-              </button>
+          <!-- 2. 분야별 상세 기술 설명 및 주요 수행업무 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8 mb-8">
+            <div class="flex items-center gap-2 text-[#0f2c59] font-bold text-lg mb-3">
+              <i class="fa-solid fa-file-lines"></i>
+              <h4>공법 개요 및 기술 설명</h4>
             </div>
-          </form>
+            <p id="detailOverviewText" class="text-[15px] sm:text-base text-slate-700 leading-relaxed mb-6">
+              상세 기술 설명 영역입니다.
+            </p>
+
+            <!-- 핵심 수행 항목 4박스 -->
+            <div id="detailKeyPointsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+
+          <!-- 3. 분야별 현장·장비 관련 상세 사진 갤러리 (2~3장) -->
+          <div class="mb-9">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-1.5 h-5 bg-[#0f2c59] rounded-full"></span>
+                <span>관련 현장 및 장비 적용 사진</span>
+              </h4>
+              <span class="text-xs text-slate-500">공정별 세부 사진 자료</span>
+            </div>
+            <div id="detailGalleryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+
+          <!-- 4. 기술 기준 및 주요 성과품 표 (sls.or.kr/_bbs 표준 표 양식) -->
+          <div class="mb-9">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <span class="w-1.5 h-5 bg-[#0f2c59] rounded-full"></span>
+              <span>주요 적용 기준 및 납품 성과품 안내</span>
+            </h4>
+            <div class="overflow-x-auto rounded-lg border-b border-slate-200">
+              <table class="bbs-table w-full text-sm text-left border-collapse">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
+                  <tr>
+                    <th scope="col" class="py-3 px-4 w-1/4">구분 항목</th>
+                    <th scope="col" class="py-3 px-4 w-2/4">세부 기술 내용 및 관리 기준</th>
+                    <th scope="col" class="py-3 px-4 w-1/4">비고 / 관련 장비·서식</th>
+                  </tr>
+                </thead>
+                <tbody id="detailSpecTableBody" class="divide-y divide-slate-200 bg-white">
+                  <!-- JS 렌더링 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 5. 해당 분야 관련 시공·계측 실적 게시판 -->
+          <div class="mb-8">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-1.5 h-5 bg-[#0f2c59] rounded-full"></span>
+                <span id="detailRelatedBoardTitle">해당 분야 주요 수행 실적 및 기술자료</span>
+              </h4>
+            </div>
+            <div class="overflow-x-auto rounded-lg border-b border-slate-200">
+              <table class="bbs-table w-full text-sm text-left border-collapse">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
+                  <tr>
+                    <th scope="col" class="py-3 px-3 text-center w-14">번호</th>
+                    <th scope="col" class="py-3 px-4">제목</th>
+                    <th scope="col" class="py-3 px-3 text-center w-28 hidden sm:table-cell">작성부서</th>
+                    <th scope="col" class="py-3 px-3 text-center w-28">등록일</th>
+                  </tr>
+                </thead>
+                <tbody id="detailRelatedBoardBody" class="divide-y divide-slate-200 bg-white">
+                  <!-- JS 렌더링 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 하단 다른 분야 빠른 이동 네비게이션 -->
+          <div class="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="showOverview()" class="px-5 py-2.5 rounded-lg bg-[#0f2c59] text-white text-sm font-semibold hover:bg-blue-900 transition flex items-center gap-2">
+              <i class="fa-solid fa-table-cells-large"></i> 5대 핵심 메뉴(전체 사진)로 돌아가기
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-500 mr-1">다른 분야 바로가기:</span>
+              <button type="button" onclick="openServiceDetail('blasting')" class="px-3 py-1.5 rounded-md border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">화약 발파</button>
+              <button type="button" onclick="openServiceDetail('construction')" class="px-3 py-1.5 rounded-md border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">시공</button>
+              <button type="button" onclick="openServiceDetail('testblast')" class="px-3 py-1.5 rounded-md border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">시험발파</button>
+              <button type="button" onclick="openServiceDetail('monitoring')" class="px-3 py-1.5 rounded-md border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">소음진동 자동화 계측</button>
+              <button type="button" onclick="openServiceDetail('survey')" class="px-3 py-1.5 rounded-md border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">인접건물 사전조사</button>
+            </div>
+          </div>
+
         </div>
 
       </div>
@@ -552,59 +497,57 @@
   </main>
 
   <!-- =====================================================================
-       5. 푸터 (Footer)
-       ※ 기관 주소, 전화번호, Copyright 등은 아래 영역에서 수정하세요.
+       5. 푸터 (Footer - sls.or.kr/_bbs 스타일)
+       ※ [수정 포인트 2] 아래 주소, 사업자번호, 전화번호를 실제 업체 정보로 수정하세요.
        ===================================================================== -->
-  <footer class="bg-slate-900 text-slate-300 mt-16">
-    <!-- 푸터 상단 정책 링크 & 관련기관 셀렉트박스 -->
+  <footer class="bg-slate-900 text-slate-300 mt-14">
     <div class="border-b border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm">
-          <button type="button" onclick="showToast('개인정보처리방침 안내 페이지입니다.')" class="text-white font-semibold hover:text-blue-400 transition">개인정보처리방침</button>
+          <button type="button" onclick="showToast('개인정보처리방침을 준수하고 있습니다.')" class="text-white font-semibold hover:text-blue-400 transition">개인정보처리방침</button>
           <span class="text-slate-700">|</span>
-          <button type="button" onclick="showToast('이용약관 안내 페이지입니다.')" class="hover:text-white transition">이용약관</button>
+          <button type="button" onclick="showOverview()" class="hover:text-white transition">사업분야 안내</button>
           <span class="text-slate-700">|</span>
-          <button type="button" onclick="showToast('본 사이트에 게시된 이메일 주소의 자동 수집을 거부합니다.')" class="hover:text-white transition">이메일무단수집거부</button>
+          <button type="button" onclick="openModal('consultModal')" class="hover:text-white transition">기술·견적 문의</button>
           <span class="text-slate-700">|</span>
-          <button type="button" onclick="switchTopMenu('기관소개', '찾아오시는 길')" class="hover:text-white transition">찾아오시는 길</button>
+          <button type="button" onclick="openModal('sitemapModal')" class="hover:text-white transition">사이트맵</button>
         </div>
 
-        <!-- 관련기관 바로가기 드롭다운 -->
+        <!-- 관련 유관기관 바로가기 -->
         <div class="w-full sm:w-auto">
-          <select aria-label="관련기관 바로가기" onchange="if(this.value) { window.open(this.value, '_blank'); this.value=''; }" class="w-full sm:w-56 px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-blue-500">
-            <option value="">관련기관 바로가기</option>
-            <option value="https://www.gov.kr">대한민국 정부24</option>
-            <option value="https://www.kats.go.kr">국가기술표준원</option>
-            <option value="https://www.data.go.kr">공공데이터포털</option>
+          <select aria-label="유관기관 바로가기" onchange="if(this.value) { window.open(this.value, '_blank'); this.value=''; }" class="w-full sm:w-56 px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-blue-500">
+            <option value="">유관기관 바로가기</option>
+            <option value="https://www.molit.go.kr">국토교통부</option>
+            <option value="https://www.me.go.kr">환경부</option>
+            <option value="https://www.kosha.or.kr">안전보건공단</option>
           </select>
         </div>
       </div>
     </div>
 
-    <!-- [수정 포인트 2] 푸터 하단 기관 정보 및 저작권 표기 -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="space-y-2 text-xs sm:text-sm text-slate-400">
-          <p class="text-base font-bold text-white">한국표준정보협회</p>
+          <p class="text-base font-bold text-white">(주)대한발파계측기술</p>
           <p>
-            (06134) 서울특별시 강남구 테헤란로 123, 표준회관 5층 &nbsp;|&nbsp;
-            사업자등록번호: 120-82-00000
+            주소: 경기도 양주시 평화로 1234, 기술센터 3층 &nbsp;|&nbsp;
+            사업자등록번호: 127-86-00000
           </p>
           <p>
             대표전화: 02-1234-5678 &nbsp;|&nbsp;
             팩스: 02-1234-5679 &nbsp;|&nbsp;
-            이메일: info@example.or.kr
+            이메일: blast-tech@example.co.kr
           </p>
           <p class="pt-2 text-xs text-slate-500">
-            COPYRIGHT &copy; 2026 KOREA STANDARD INFORMATION ASSOCIATION. ALL RIGHTS RESERVED.
+            COPYRIGHT &copy; 2026 DAEHAN BLASTING &amp; INSTRUMENTATION TECH CO., LTD. ALL RIGHTS RESERVED.
           </p>
         </div>
 
-        <div class="flex items-center gap-3 text-xs text-slate-400 bg-slate-800/70 px-4 py-3 rounded-xl border border-slate-800">
-          <i class="fa-solid fa-shield-halved text-blue-400 text-lg"></i>
+        <div class="flex items-center gap-3 text-xs text-slate-400 bg-slate-800/80 px-4 py-3 rounded-xl border border-slate-800">
+          <i class="fa-solid fa-shield-halved text-amber-400 text-lg"></i>
           <div>
-            <p class="text-slate-200 font-medium">표준 웹 접근성 및 반응형 준수</p>
-            <p class="text-[11px] text-slate-500">PC · 태블릿 · 모바일 최적화 지원</p>
+            <p class="text-slate-200 font-semibold">화약류 사용·관리 및 환경계측 표준 준수</p>
+            <p class="text-[11px] text-slate-500">정밀 제어발파 · 실시간 자동화 계측 · 사전 안전진단</p>
           </div>
         </div>
       </div>
@@ -612,765 +555,775 @@
   </footer>
 
   <!-- =====================================================================
-       6. 모달 및 토스트 알림 컴포넌트 (alert() 대체 커스텀 UI)
+       6. 모달 (실적 상세보기 모달, 기술·견적 문의 모달, 전체메뉴 모달)
        ===================================================================== -->
-  <!-- 관리자 로그인 안내 모달 -->
-  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl animate-fade-in">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-        <h3 class="text-lg font-bold text-[#0f2c59] flex items-center gap-2">
-          <i class="fa-solid fa-user-shield"></i> 관리자 로그인 안내
-        </h3>
-        <button type="button" onclick="closeModal('loginModal')" class="text-slate-400 hover:text-slate-700">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-      <div class="py-4 space-y-3 text-sm text-slate-600">
-        <p>
-          현재 홈페이지는 <strong>GitHub Pages 정적 웹호스팅</strong> 환경으로 구성되어 있습니다.
-        </p>
-        <div class="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs space-y-1.5 text-slate-700">
-          <p><strong>1. 임시 테스트:</strong> 우측 하단 <code>[글쓰기 (테스트)]</code> 버튼으로 바로 게시물을 등록해 볼 수 있습니다.</p>
-          <p><strong>2. 영구 게시물 반영:</strong> GitHub 저장소의 <code>index.html</code> 파일 내 <code>INITIAL_POSTS</code> 항목을 수정하면 모든 방문자에게 반영됩니다.</p>
+  <!-- 실적/자료 상세보기 모달 -->
+  <div id="postDetailModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+      <div class="bg-[#0f2c59] text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modalPostCategory" class="px-2.5 py-0.5 rounded bg-white/20 text-xs font-semibold">화약 발파</span>
+          <span class="text-xs text-blue-200">기술자료 및 수행실적 상세</span>
         </div>
-      </div>
-      <div class="pt-2 flex justify-end">
-        <button type="button" onclick="closeModal('loginModal')" class="px-4 py-2 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition">
-          확인
+        <button type="button" onclick="closeModal('postDetailModal')" class="text-white/80 hover:text-white">
+          <i class="fa-solid fa-xmark text-xl"></i>
         </button>
+      </div>
+      <div class="p-6">
+        <h3 id="modalPostTitle" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+          게시글 제목
+        </h3>
+        <div class="mt-2.5 pb-3 border-b border-slate-200 flex flex-wrap gap-4 text-xs text-slate-500">
+          <span><strong>담당부서:</strong> <span id="modalPostAuthor">발파설계팀</span></span>
+          <span><strong>등록일:</strong> <span id="modalPostDate">2026-12-01</span></span>
+          <span><strong>조회수:</strong> <span id="modalPostViews">120</span></span>
+        </div>
+        <div id="modalPostBody" class="py-5 text-sm sm:text-[15px] text-slate-700 leading-relaxed whitespace-pre-line min-h-[160px]">
+          내용
+        </div>
+        <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+          <button type="button" id="modalGoServiceBtn" class="px-4 py-2 rounded-lg border border-[#0f2c59] text-[#0f2c59] text-sm font-semibold hover:bg-blue-50 transition">
+            해당 사업분야 페이지로 이동
+          </button>
+          <button type="button" onclick="closeModal('postDetailModal')" class="px-5 py-2 rounded-lg bg-[#0f2c59] text-white text-sm font-semibold hover:bg-blue-900 transition">
+            닫기
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 사이트맵 모달 -->
-  <div id="sitemapModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl animate-fade-in">
+  <!-- 온라인 기술·견적 문의 모달 -->
+  <div id="consultModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-fade-in">
+      <div class="bg-[#0f2c59] text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+          <i class="fa-solid fa-file-signature"></i> 발파·계측 기술 및 견적 상담
+        </h3>
+        <button type="button" onclick="closeModal('consultModal')" class="text-white/80 hover:text-white">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      <form onsubmit="submitConsultForm(event)" class="p-6 space-y-4 text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">문의 분야 선택</label>
+          <select id="consultField" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-[#0f2c59]">
+            <option value="화약 발파">1. 화약 발파 (설계·허가·화약류 관리)</option>
+            <option value="시공">2. 시공 (터널·경사갱·토목 암반 발파)</option>
+            <option value="시험발파">3. 시험발파 (진동추정식·회귀분석)</option>
+            <option value="소음진동 자동화 계측">4. 소음진동 자동화 계측 (장비 설치·모니터링)</option>
+            <option value="인접건물 사전조사">5. 인접건물 사전조사 (균열·기울기 조사)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">회사명 / 현장명 <span class="text-red-500">*</span></label>
+            <input type="text" required placeholder="예: OO건설 OO현장" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-[#0f2c59]" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">연락처 <span class="text-red-500">*</span></label>
+            <input type="text" required placeholder="예: 010-0000-0000" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-[#0f2c59]" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">문의 내용</label>
+          <textarea rows="4" required placeholder="현장 위치, 암반 조건, 인접 보안물건 거리, 계측기 설치 수량 등을 간단히 적어주세요." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-[#0f2c59]"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('consultModal')" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">취소</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-[#0f2c59] text-white font-semibold hover:bg-blue-900">상담 신청하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 전체메뉴(사이트맵) 모달 -->
+  <div id="sitemapModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl animate-fade-in">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200">
         <h3 class="text-lg font-bold text-[#0f2c59] flex items-center gap-2">
-          <i class="fa-solid fa-sitemap"></i> 전체 메뉴 (사이트맵)
+          <i class="fa-solid fa-sitemap"></i> 전체 사업분야 바로가기
         </h3>
         <button type="button" onclick="closeModal('sitemapModal')" class="text-slate-400 hover:text-slate-700">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
-      <div class="py-5 grid grid-cols-2 sm:grid-cols-3 gap-5 text-sm">
-        <div>
-          <h4 class="font-bold text-[#0f2c59] border-b border-slate-200 pb-1.5 mb-2">기관소개</h4>
-          <ul class="space-y-1.5 text-slate-600">
-            <li><button type="button" onclick="switchTopMenu('기관소개', '인사말'); closeModal('sitemapModal');" class="hover:text-blue-700">인사말</button></li>
-            <li><button type="button" onclick="switchTopMenu('기관소개', '조직도 및 연혁'); closeModal('sitemapModal');" class="hover:text-blue-700">조직도 및 연혁</button></li>
-            <li><button type="button" onclick="switchTopMenu('기관소개', '찾아오시는 길'); closeModal('sitemapModal');" class="hover:text-blue-700">찾아오시는 길</button></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-bold text-[#0f2c59] border-b border-slate-200 pb-1.5 mb-2">주요사업</h4>
-          <ul class="space-y-1.5 text-slate-600">
-            <li><button type="button" onclick="switchTopMenu('주요사업', '정책연구·지원'); closeModal('sitemapModal');" class="hover:text-blue-700">정책연구·지원</button></li>
-            <li><button type="button" onclick="switchTopMenu('주요사업', '교육 및 세미나'); closeModal('sitemapModal');" class="hover:text-blue-700">교육 및 세미나</button></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-bold text-[#0f2c59] border-b border-slate-200 pb-1.5 mb-2">알림마당 (게시판)</h4>
-          <ul class="space-y-1.5 text-slate-600">
-            <li><button type="button" onclick="switchCategory('notice'); closeModal('sitemapModal');" class="hover:text-blue-700 font-semibold text-blue-800">공지사항</button></li>
-            <li><button type="button" onclick="switchCategory('press'); closeModal('sitemapModal');" class="hover:text-blue-700">보도자료</button></li>
-            <li><button type="button" onclick="switchCategory('archive'); closeModal('sitemapModal');" class="hover:text-blue-700">자료실</button></li>
-            <li><button type="button" onclick="switchCategory('forms'); closeModal('sitemapModal');" class="hover:text-blue-700">서식다운로드</button></li>
-            <li><button type="button" onclick="switchCategory('faq'); closeModal('sitemapModal');" class="hover:text-blue-700">FAQ</button></li>
-          </ul>
-        </div>
+      <div class="py-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <button type="button" onclick="showOverview(); closeModal('sitemapModal');" class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/60 text-left hover:bg-blue-100/70 transition">
+          <p class="font-bold text-[#0f2c59]">메인 화면 (5대 핵심 사진 메뉴)</p>
+          <p class="text-xs text-slate-600 mt-1">전체 사업분야 대형 사진 카드 및 통합 기술자료 목록</p>
+        </button>
+        <button type="button" onclick="openServiceDetail('blasting'); closeModal('sitemapModal');" class="p-3.5 rounded-xl border border-slate-200 text-left hover:border-[#0f2c59] transition">
+          <p class="font-bold text-slate-900">1. 화약 발파</p>
+          <p class="text-xs text-slate-500 mt-1">제어발파 설계, 천공·장약 패턴, 비전기 뇌관 및 화약류 관리</p>
+        </button>
+        <button type="button" onclick="openServiceDetail('construction'); closeModal('sitemapModal');" class="p-3.5 rounded-xl border border-slate-200 text-left hover:border-[#0f2c59] transition">
+          <p class="font-bold text-slate-900">2. 시공</p>
+          <p class="text-xs text-slate-500 mt-1">도로·단지 토목 암반 발파, 터널·경사갱 굴착 시공</p>
+        </button>
+        <button type="button" onclick="openServiceDetail('testblast'); closeModal('sitemapModal');" class="p-3.5 rounded-xl border border-slate-200 text-left hover:border-[#0f2c59] transition">
+          <p class="font-bold text-slate-900">3. 시험발파</p>
+          <p class="text-xs text-slate-500 mt-1">발파진동 추정식 산출(회귀분석), 지발당 허용장약량 결정</p>
+        </button>
+        <button type="button" onclick="openServiceDetail('monitoring'); closeModal('sitemapModal');" class="p-3.5 rounded-xl border border-slate-200 text-left hover:border-[#0f2c59] transition">
+          <p class="font-bold text-slate-900">4. 소음진동 자동화 계측</p>
+          <p class="text-xs text-slate-500 mt-1">실시간 원격 진동·소음 모니터링, 기준 초과 경보 알림</p>
+        </button>
+        <button type="button" onclick="openServiceDetail('survey'); closeModal('sitemapModal');" class="p-3.5 rounded-xl border border-slate-200 text-left hover:border-[#0f2c59] transition">
+          <p class="font-bold text-slate-900">5. 인접건물 사전조사</p>
+          <p class="text-xs text-slate-500 mt-1">착공 전 주변 구조물 균열·기울기 측정 및 공진주파수 검토</p>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- 하단 토스트 메시지 박스 -->
+  <!-- 하단 토스트 알림 -->
   <div id="toastMessage" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm px-5 py-3 rounded-xl shadow-lg flex items-center gap-2.5 animate-fade-in">
     <i class="fa-solid fa-circle-check text-emerald-400"></i>
-    <span id="toastText">알림 메시지</span>
+    <span id="toastText">알림</span>
   </div>
 
   <!-- =====================================================================
-       7. JavaScript 데이터 및 게시판 제어 로직
+       7. JavaScript 데이터 (5대 핵심 분야 사진, 상세 기술설명, 실적 게시판)
        ===================================================================== -->
   <script>
     /**
-     * [수정 포인트 3] 초기 게시글 목록 데이터 (INITIAL_POSTS)
-     * - GitHub Pages에 영구적으로 표시할 공지사항, 자료실, 보도자료 글을 아래 배열에 추가/수정하세요.
-     * - category 값: 'notice'(공지사항), 'press'(보도자료), 'archive'(자료실), 'forms'(서식다운로드), 'faq'(FAQ)
+     * 이미지 로딩 실패 시 깨진 아이콘 대신 깔끔한 공학 SVG 배너가 자동 대체되도록 처리하는 헬퍼
      */
-    const INITIAL_POSTS = [
-      {
-        id: 1012,
-        category: 'notice',
-        isNotice: true,
-        isNew: true,
-        title: '[필독] 2026년도 하반기 정기 표준화 지원사업 및 회원사 모집 공고',
-        author: '기획운영팀',
-        date: '2026-12-05',
-        views: 428,
-        commentCount: 3,
-        attachment: '2026_하반기_지원사업_공고문.pdf',
-        content: `안녕하세요. 한국표준정보협회 기획운영팀입니다.\n\n2026년도 하반기 정기 표준화 지원사업 및 신규 회원사 모집 일정을 아래와 같이 공고합니다.\n\n1. 신청 기간: 2026년 12월 5일(금) ~ 12월 26일(금) 18:00까지\n2. 지원 대상: 국내 중소·중견기업 및 유관 연구기관\n3. 접수 방법: 서식다운로드 게시판에서 신청서를 내려받아 작성 후 대표 이메일(info@example.or.kr) 제출\n\n자세한 세부 지침은 상단 첨부파일을 확인해 주시기 바랍니다.`
-      },
-      {
-        id: 1011,
-        category: 'notice',
-        isNotice: true,
-        isNew: false,
-        title: '홈페이지 시스템 정기 점검 및 게시판 개편 안내 (12월 15일 야간)',
-        author: '정보화지원실',
-        date: '2026-11-28',
-        views: 315,
-        commentCount: 0,
-        attachment: '',
-        content: `보다 안정적인 정보 제공을 위해 홈페이지 시스템 정기 점검을 실시합니다.\n\n- 점검 일시: 2026년 12월 15일(화) 22:00 ~ 24:00 (2시간)\n- 점검 내용: 통합 게시판 검색 속도 최적화 및 보안 인증서 갱신\n\n점검 시간 동안 일시적으로 접속이 원활하지 않을 수 있으니 양해 부탁드립니다.`
-      },
-      {
-        id: 1010,
-        category: 'notice',
-        isNotice: false,
-        isNew: true,
-        title: '2026 제14회 산업표준 및 데이터 거버넌스 정책 세미나 개최 안내',
-        author: '정책연구실',
-        date: '2026-12-07',
-        views: 152,
-        commentCount: 2,
-        attachment: '제14회_정책세미나_프로그램북.pdf',
-        content: `산·학·연 전문가들과 함께 최신 표준화 동향을 공유하는 정책 세미나를 개최합니다.\n\n- 일시: 2026년 12월 18일(금) 14:00 ~ 17:30\n- 장소: 서울 코엑스 컨퍼런스룸 301호\n- 참가비: 무료 (사전 등록 필수)`
-      },
-      {
-        id: 1009,
-        category: 'notice',
-        isNotice: false,
-        isNew: false,
-        title: '하반기 실무자 역량 강화 온라인 교육과정 수료증 발급 안내',
-        author: '교육연수팀',
-        date: '2026-11-20',
-        views: 289,
-        commentCount: 1,
-        attachment: '수료증_발급_매뉴얼.pdf',
-        content: `2026년 하반기 실무자 역량 강화 과정을 수료하신 교육생분들께 수료증 발급 절차를 안내해 드립니다.\n첨부된 발급 매뉴얼을 참고하시어 기한 내에 출력하시기 바랍니다.`
-      },
-      {
-        id: 1008,
-        category: 'notice',
-        isNotice: false,
-        isNew: false,
-        title: '유관기관 합동 기술교류회 참석 수요조사 실시',
-        author: '대외협력팀',
-        date: '2026-11-11',
-        views: 194,
-        commentCount: 0,
-        attachment: '',
-        content: `유관기관 합동 기술교류회 개최에 앞서 회원사 및 관계자 여러분의 참석 수요조사를 진행합니다.`
-      },
-      {
-        id: 1007,
-        category: 'notice',
-        isNotice: false,
-        isNew: false,
-        title: '2026년도 3분기 주요 사업 추진 실적 및 예산 집행 현황 공개',
-        author: '경영지원팀',
-        date: '2026-10-30',
-        views: 241,
-        commentCount: 0,
-        attachment: '2026_3분기_추진실적_보고서.pdf',
-        content: `투명한 기관 운영을 위해 2026년도 3분기 주요 사업 추진 실적 및 예산 집행 내역을 붙임과 같이 공개합니다.`
-      },
-      {
-        id: 1006,
-        category: 'press',
-        isNotice: false,
-        isNew: true,
-        title: '[보도자료] 한국표준정보협회, 차세대 디지털 표준 가이드라인 발간',
-        author: '홍보협력실',
-        date: '2026-12-04',
-        views: 187,
-        commentCount: 0,
-        attachment: '보도자료_디지털표준가이드라인.hwp',
-        content: `한국표준정보협회는 산업 현장에서 즉시 적용 가능한 '차세대 디지털 표준 가이드라인 2.0'을 공식 발간했다고 밝혔다.`
-      },
-      {
-        id: 1005,
-        category: 'press',
-        isNotice: false,
-        isNew: false,
-        title: '[보도자료] 국내 주요 연구기관과 데이터 상호운용성 협약(MOU) 체결',
-        author: '홍보협력실',
-        date: '2026-11-15',
-        views: 210,
-        commentCount: 0,
-        attachment: '',
-        content: `한국표준정보협회는 지난 15일 본회 대회의실에서 주요 국책·민간 연구기관과 표준 데이터 상호운용성 강화를 위한 업무협약을 체결했다.`
-      },
-      {
-        id: 1004,
-        category: 'archive',
-        isNotice: false,
-        isNew: true,
-        title: '[연구보고서] 2026 국내외 표준화 정책 동향 및 시사점 종합 분석',
-        author: '정책연구실',
-        date: '2026-12-02',
-        views: 342,
-        commentCount: 4,
-        attachment: '2026_표준화정책동향_연구보고서.pdf',
-        content: `본 보고서는 주요 선진국의 최신 기술 표준화 정책과 국내 산업계의 대응 전략을 심층 분석한 자료입니다.`
-      },
-      {
-        id: 1003,
-        category: 'archive',
-        isNotice: false,
-        isNew: false,
-        title: '[가이드북] 공공·민간 정보시스템 구축 표준 점검표 (Ver 3.1)',
-        author: '표준기술팀',
-        date: '2026-11-08',
-        views: 512,
-        commentCount: 2,
-        attachment: '정보시스템_표준점검표_v3.1.xlsx',
-        content: `정보시스템 기획 및 감리 단계에서 활용할 수 있는 표준 항목별 체크리스트입니다.`
-      },
-      {
-        id: 1002,
-        category: 'forms',
-        isNotice: false,
-        isNew: false,
-        title: '[서식] 정회원 가입신청서 및 기관 현황표 (2026년 개정판)',
-        author: '기획운영팀',
-        date: '2026-10-15',
-        views: 620,
-        commentCount: 0,
-        attachment: '정회원_가입신청서_양식.hwp',
-        content: `협회 정회원 가입을 희망하는 기관 및 기업을 위한 공식 가입신청서 및 제출 서류 목록 양식입니다.`
-      },
-      {
-        id: 1001,
-        category: 'faq',
-        isNotice: false,
-        isNew: false,
-        title: '[FAQ] 자료실 게시물 다운로드 및 인용 표기 기준은 어떻게 되나요?',
-        author: '사무국 관리자',
-        date: '2026-10-01',
-        views: 495,
-        commentCount: 0,
-        attachment: '',
-        content: `Q. 자료실에 등록된 보고서와 가이드북을 외부 발표 자료에 인용할 수 있나요?\n\nA. 네, 출처(한국표준정보협회 발행 연도 및 보고서명)를 명확히 표기하시면 연구·교육·비영리 목적으로 자유롭게 활용하실 수 있습니다.`
-      }
-    ];
+    function getFallbackSvgDataUri(title, subtitle) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f2c59"/>
+            <stop offset="100%" stop-color="#1e40af"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="540" fill="url(#g)"/>
+        <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+          <path d="M0 90H900M0 180H900M0 270H900M0 360H900M0 450H900"/>
+          <path d="M150 0V540M300 0V540M450 0V540M600 0V540M750 0V540"/>
+        </g>
+        <text x="450" y="255" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="bold" text-anchor="middle">${title}</text>
+        <text x="450" y="305" fill="#bfdbfe" font-family="sans-serif" font-size="18" text-anchor="middle">${subtitle}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
 
-    // 카테고리 메타 정보 정의
-    const CATEGORY_META = {
-      notice: {
-        parent: '알림마당',
-        title: '공지사항',
-        subtitle: '협회의 주요 공지 및 사업 안내 게시물을 확인하실 수 있습니다.'
+    /**
+     * 5대 핵심 사업분야 상세 데이터
+     * - 각 분야별 대표 사진, 세부 갤러리 사진, 기술 설명, 핵심 수행 항목, 기술 기준표를 포함합니다.
+     */
+    const SERVICE_DATA = {
+      blasting: {
+        key: 'blasting',
+        step: 'PART 01',
+        title: '화약 발파',
+        engTitle: 'EXPLOSIVE BLASTING DESIGN & MANAGEMENT',
+        cardBadge: '설계 · 화약류 관리',
+        shortDesc: '주변 보안물건과 암반 특성을 정밀 분석하여 최적의 천공·장약 패턴과 비전기 뇌관 시차를 적용한 저진동 제어발파 설계를 수행합니다.',
+        heroHeadline: '암반 특성과 주변 보안물건을 고려한 정밀 제어발파 설계 및 화약류 안전관리',
+        // 암반 절취 및 발파 현장 사진
+        heroImg: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+        heroCaption: '암반 굴착 구간 천공 및 제어발파 설계 적용 현장',
+        overview: '화약 발파 분야는 현장 지질조사 결과와 인접 보안물건(주거시설, 문화재, 주요 기간시설 등)의 허용 진동·소음 기준을 바탕으로 최적의 발파 공법을 선정합니다. 미진동 굴착공법부터 정밀 제어발파, 비전기 뇌관 및 전자뇌관을 활용한 다단 시차 발파까지 과학적 설계와 철저한 화약류 취급·관리 체계를 제공합니다.',
+        keyPoints: [
+          {
+            title: '맞춤형 제어발파 패턴 설계',
+            desc: '천공경, 공간격, 최소저항선, 비장약량 산정을 통한 파쇄도 최적화 및 비산 방지 설계'
+          },
+          {
+            title: '비전기·전자뇌관 시차 제어',
+            desc: '지발당 허용장약량 준수를 위한 정밀 기폭 시차 배열 및 진동 간섭 최소화'
+          },
+          {
+            title: '화약류 사용허가 및 대관 인허가',
+            desc: '총포·도검·화약류 등의 안전관리에 관한 법률에 따른 사용계획서 작성 및 기술 검토'
+          },
+          {
+            title: '발파작업일지 및 화약 수불 관리',
+            desc: '일일 화약류 출납·잔량 관리, 기폭 전·후 안전점검 및 방호 매트(비산방지) 설치 기준 수립'
+          }
+        ],
+        gallery: [
+          {
+            img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',
+            title: '암반 천공 및 장약 패턴 시공 검토',
+            desc: '설계 도면에 따른 천공 각도·심도 확인 및 장약량 정밀 계량 작업'
+          },
+          {
+            img: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80',
+            title: '발파 설계 도면 및 시차 배열 검토',
+            desc: '보안물건 이격거리별 발파 구역 분할 및 기폭 시차 엔지니어링'
+          }
+        ],
+        specs: [
+          { item: '적용 공법 구분', detail: '미진동 파쇄공법, 정밀 제어발파, 일반발파, 대규모 벤치발파, 터널 심발 발파', note: '암반 강도 및 이격거리별 선정' },
+          { item: '뇌관 및 화약류', detail: '에멀젼 폭약, 정밀폭약, 비전기 뇌관(MS/LP), 전자뇌관 등 현장 맞춤형 조합', note: '화약류관리보안책임자 상주' },
+          { item: '안전·방호 대책', detail: '발파 방호매트·방음벽 설치, 경계원 배치, 발파작업일지 및 약량 기록 관리', note: '비산·폭풍압 원천 차단' }
+        ]
       },
-      press: {
-        parent: '알림마당',
-        title: '보도자료',
-        subtitle: '언론에 배포된 기관의 공식 보도자료 및 주요 활동 소식입니다.'
+
+      construction: {
+        key: 'construction',
+        step: 'PART 02',
+        title: '시공',
+        engTitle: 'ROCK EXCAVATION & TUNNEL BLASTING CONSTRUCTION',
+        cardBadge: '터널 · 토목 암반 시공',
+        shortDesc: '도로·철도 터널, 경사갱 굴착, 대규모 택지 및 산업단지 암반 절취 등 고난도 발파 현장을 숙련된 전문 기술진이 안전하게 책임 시공합니다.',
+        heroHeadline: '고난도 터널·경사갱 굴착 및 대규모 토목 암반 발파 전문 시공',
+        // 중장비 굴착 및 터널/암반 시공 현장 사진
+        heroImg: 'https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?auto=format&fit=crop&w=1200&q=80',
+        heroCaption: '대규모 토목 암반 절취 및 중장비 연계 발파 시공 현장',
+        overview: '시공 분야는 발파 설계의 의도가 현장에서 오차 없이 구현되도록 천공, 장약, 결선, 기폭 및 버력 처리까지의 전 공정을 체계적으로 수행합니다. 도심지 인접 구간, 터널 및 경사갱 막장 발파, 수직구 굴착 등 민감도가 높은 현장에서 축적된 시공 노하우로 공기 단축과 무재해 시공을 동시에 달성합니다.',
+        keyPoints: [
+          {
+            title: '터널 및 경사갱 막장 발파 시공',
+            desc: '여굴 최소화(스무스 블라스팅) 및 막장 지질 변화에 따른 신속한 천공·장약 패턴 보정'
+          },
+          {
+            title: '도심지 근접 제어발파 시공',
+            desc: '보안물건 인접 구간 소단위 분할 발파 및 다중 방호·방진 설비 연계 시공'
+          },
+          {
+            title: '택지·도로·산업단지 대단위 암절취',
+            desc: '벤치 높이와 장비 동선을 고려한 고효율 파쇄도 확보 및 대량 암반 굴착 시공'
+          },
+          {
+            title: '전담 안전관리 및 무재해 공정 운영',
+            desc: '화약류 취급 자격자 전담 배치, 기폭 전 대피·차단 통제 및 불발잔약 정밀 확인'
+          }
+        ],
+        gallery: [
+          {
+            img: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=900&q=80',
+            title: '터널 및 지하 구조물 암반 굴착',
+            desc: '지하 공간 및 경사갱 구간의 정밀 심발·외곽공 제어발파 시공'
+          },
+          {
+            img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+            title: '현장 공정 관리 및 안전 감독',
+            desc: '발파 전·후 막장 면 정리, 낙석 제거 및 주변 환경 영향 점검'
+          }
+        ],
+        specs: [
+          { item: '주요 시공 대상', detail: '도로·철도 터널, 전력구·통신구 경사갱, 수직구, 택지개발·산업단지 암반 절취', note: '전국 현장 즉시 투입 가능' },
+          { item: '품질 관리 기준', detail: '여굴 허용오차 준수, 적정 파쇄 입도 유지, 사면 안정성 확보 제어발파', note: '발파 후 막장 측량 검측' },
+          { item: '현장 안전 체계', detail: 'TBM 안전교육, 화약류 이송·장약 표준절차(SOP) 준수, 기폭 경보 시스템 운영', note: '무재해 현장 관리' }
+        ]
       },
-      archive: {
-        parent: '알림마당',
-        title: '자료실',
-        subtitle: '정책 연구보고서, 기술 가이드라인, 세미나 발표자료를 제공합니다.'
+
+      testblast: {
+        key: 'testblast',
+        step: 'PART 03',
+        title: '시험발파',
+        engTitle: 'TEST BLASTING & VIBRATION REGRESSION ANALYSIS',
+        cardBadge: '진동추정식 · 회귀분석',
+        shortDesc: '본 발파 착수 전 현장 암반의 감쇠 특성을 실측하여 발파진동 추정식(K, n)을 도출하고, 거리별 지발당 허용장약량을 과학적으로 산정합니다.',
+        heroHeadline: '현장 실측 데이터 기반 발파진동 추정식 산출 및 지발당 허용장약량 결정',
+        // 계측 센서 및 현장 테스트 사진
+        heroImg: 'https://images.unsplash.com/photo-1581092160562-40aa08e78832?auto=format&fit=crop&w=1200&q=80',
+        heroCaption: '시험발파 진동·소음 다점 동시 계측 및 파형 데이터 분석',
+        overview: '시험발파는 현장 고유의 암반 전파 특성과 지반 감쇠 계수를 파악하기 위한 필수 사전 검증 절차입니다. 이격거리별로 배치된 다수의 진동·소음 계측기를 통해 PPV(최대입자속도), PVS(벡터합), dB(V), Z L10, Leq 데이터를 정밀 취득하고, 자승근·삼승근 환산거리 회귀분석(50%, 84%, 95% 신뢰구간)을 수행하여 합리적인 본 발파 설계 기준을 제시합니다.',
+        keyPoints: [
+          {
+            title: '다점 동시 진동·소음 실측',
+            desc: '발파원으로부터 근거리·중거리·원거리 구간별 계측기 배치 및 3성분(L, V, T) 진동속도 측정'
+          },
+          {
+            title: '발파진동 추정식 회귀분석',
+            desc: '환산거리(SD) 대비 최대진동속도(PPV) 통계 회귀분석을 통한 현장 고유 발파진동상수(K) 및 감쇠지수(n) 도출'
+          },
+          {
+            title: '이격거리별 허용장약량 산출',
+            desc: '보안물건별 허용진동기준(0.2~0.5 cm/s 등)을 충족하는 지발당 최대 허용장약량 조견표 작성'
+          },
+          {
+            title: '관계기관·주민설명회 검증 자료 제출',
+            desc: '발주처, 감리단, 지자체 및 인근 주민 협의를 위한 공인 시험발파 결과보고서 작성'
+          }
+        ],
+        gallery: [
+          {
+            img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+            title: '환산거리별 진동추정식 회귀분석 그래프',
+            desc: '실측 진동 데이터(kine)의 통계 회귀선을 통한 신뢰수준별 허용장약량 산출'
+          },
+          {
+            img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+            title: '3성분 진동센서(Geophone) 및 마이크로폰 설치',
+            desc: '지반 밀착 고정 및 방풍망 장착을 통한 정밀 진동·폭풍압(소음) 데이터 취득'
+          }
+        ],
+        specs: [
+          { item: '측정 분석 항목', detail: '진동속도(L, V, T 및 PVS, cm/s), 진동레벨(dB(V)), 소음도(dB(A), Z L10, Leq), 주주파수(Hz)', note: '고속 샘플링 파형 기록' },
+          { item: '해석 기법', detail: '자승근(SRSD) 및 삼승근(CRSD) 환산거리 회귀분석, 50%·84%·95% 신뢰구간 추정식 산출', note: '국토교통부 설계기준 준용' },
+          { item: '최종 성과품', detail: '시험발파 결과보고서, 거리별 허용장약량 조견표, 발파패턴 보완(안) 제시', note: '발주처·감리 제출용 보고서' }
+        ]
       },
-      forms: {
-        parent: '알림마당',
-        title: '서식다운로드',
-        subtitle: '회원 가입, 사업 신청, 증명서 발급 등에 필요한 표준 서식입니다.'
+
+      monitoring: {
+        key: 'monitoring',
+        step: 'PART 04',
+        title: '소음진동 자동화 계측',
+        engTitle: 'AUTOMATED NOISE & VIBRATION MONITORING SYSTEM',
+        cardBadge: '실시간 원격 · 경보 시스템',
+        shortDesc: '발파 및 건설작업 중 발생하는 소음·진동을 24시간 실시간으로 자동 측정·전송하고, 관리기준 초과 시 즉각 경보(SMS·경광등)를 발령하는 통합 계측 시스템입니다.',
+        heroHeadline: '24시간 무인 원격 소음·진동 실시간 자동화 계측 및 즉각 경보 솔루션',
+        // 자동화 계측 데이터 화면 및 모니터링 장비 사진
+        heroImg: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+        heroCaption: '클라우드 기반 실시간 소음·진동 자동화 계측 모니터링 대시보드',
+        overview: '소음진동 자동화 계측 분야는 현장 주요 보안물건 지점에 고정형·이동형 자동화 계측장비(네오블라스트 HB-1 등)를 설치하여, 발파 순간의 진동·소음 파형과 상시 건설소음(Leq)을 무선통신망(LTE/5G)으로 중앙 서버에 실시간 전송합니다. 현장소장, 감리단, 발주처가 PC와 스마트폰으로 언제 어디서나 계측 데이터를 확인하고, 기준치 도달 전 사전 경보로 민원과 구조물 피해를 선제적으로 예방합니다.',
+        keyPoints: [
+          {
+            title: '실시간 데이터 자동 수집·전송',
+            desc: '발파 트리거 이벤트 파형 및 상시 등가소음(Leq) 데이터의 무인 자동 기록 및 클라우드 전송'
+          },
+          {
+            title: '다단계 초과 경보(SMS·경광등) 알림',
+            desc: '주의(70%)·경계(85%)·위험(100%) 단계별 담당자 문자(SMS) 발송 및 현장 경광등·전광판 연동'
+          },
+          {
+            title: 'PC·모바일 통합 관제 웹 대시보드',
+            desc: '지점별 실시간 그래프 조회, 일일·주간·월간 계측 보고서 자동 생성 및 엑셀·PDF 출력'
+          },
+          {
+            title: '현장 맞춤형 전원·방수 하우징 설계',
+            desc: '태양광 패널 및 대용량 배터리 자립형 전원 구성으로 장기간 무정전 야외 계측 지원'
+          }
+        ],
+        gallery: [
+          {
+            img: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=900&q=80',
+            title: '웹·모바일 실시간 원격 모니터링 관제',
+            desc: '다수 계측 지점의 진동(kine, dB(V)) 및 소음(dB(A)) 추이 동시 관제 화면'
+          },
+          {
+            img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
+            title: '현장 자동화 계측 스테이션 및 센서 설치',
+            desc: '방진·방수 외함, 무선 모뎀, 진동센서 및 전천후 소음 마이크로폰 현장 설치 사례'
+          }
+        ],
+        specs: [
+          { item: '계측 장비 사양', detail: '공인 형식승인·교정 완료 자동화 진동·소음 계측기(3축 지오폰 + 정밀 콘덴서 마이크)', note: '교정성적서 완비' },
+          { item: '통신 및 경보', detail: 'LTE 무선 데이터 전송, 기준치 초과 시 3초 이내 SMS 문자 통보 및 현장 경광등 작동', note: '24시간 무인 원격 감시' },
+          { item: '제공 데이터', detail: '실시간 웹 관제 계정, 일일/월간 자동화 계측 보고서, 민원 대응용 공인 기록 데이터', note: '발파작업일지 연동 지원' }
+        ]
       },
-      faq: {
-        parent: '알림마당',
-        title: 'FAQ',
-        subtitle: '자주 묻는 질문과 답변을 통해 궁금한 사항을 빠르게 해결하세요.'
+
+      survey: {
+        key: 'survey',
+        step: 'PART 05',
+        title: '인접건물 사전조사',
+        engTitle: 'PRE-CONSTRUCTION ADJACENT BUILDING SURVEY',
+        cardBadge: '균열 · 기울기 · 안전진단',
+        shortDesc: '발파 및 굴착 공사 착공 전 주변 건축물과 시설물의 기존 균열, 기울기, 침하 상태를 정밀 조사·기록하여 분쟁을 예방하고 안전관리 기준을 수립합니다.',
+        heroHeadline: '착공 전 인접 건축물·시설물 정밀 현황조사 및 객관적 증빙 보고서 구축',
+        // 건축물 외관 및 구조물 정밀 점검 사진
+        heroImg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+        heroCaption: '공사 구간 인접 건축물 및 주요 구조물 사전 안전현황 정밀조사',
+        overview: '인접건물 사전조사 분야는 발파·굴착 영향권 내 위치한 주거용 건물, 상가, 축사, 문화재, 지하 매설물 등에 대해 착공 전 내·외부 상태를 객관적으로 촬영·계측하고 도면화합니다. 기존 균열의 폭과 길이, 부재의 기울기, 구조물 고유 진동수 등을 사전에 명확히 기록함으로써 공사 중 발생할 수 있는 불필요한 민원 분쟁을 예방하고 합리적인 보수·보강 기준을 마련합니다.',
+        keyPoints: [
+          {
+            title: '건물 내·외부 기존 균열 전수조사',
+            desc: '균열 스케일(Crack Scale) 및 균열현미경을 활용한 균열 폭(mm)·길이·진행 방향 정밀 측정 및 사진 대지 작성'
+          },
+          {
+            title: '구조물 기울기 및 부등침하 측량',
+            desc: '디지털 경사계 및 정밀 레벨 측량을 통한 기둥·벽체 수직도 및 바닥 수평도 기준값 확보'
+          },
+          {
+            title: '건물 유형별 허용진동기준 검토',
+            desc: '철근콘크리트, 조적조, 노후 주택, 정밀설비 보유 건물 등 구조 형식별 적정 관리기준 설정'
+          },
+          {
+            title: '입회 서명 기반 객관적 보고서 작성',
+            desc: '건물 소유주·시공사·감리단 입회 하에 조사표를 작성하여 추후 분쟁 시 법적·기술적 객관 자료로 활용'
+          }
+        ],
+        gallery: [
+          {
+            img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+            title: '건축물 외벽·기초 균열 정밀 계측 및 도면화',
+            desc: '층별·입면별 기존 균열 위치 표기 및 고해상도 증빙 사진 촬영'
+          },
+          {
+            img: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80',
+            title: '공사 영향권 내 인접 시설물 이격거리 분석',
+            desc: '발파 구역 대비 인접 건물 배치도 작성 및 중점 관리 대상물 등급 분류'
+          }
+        ],
+        specs: [
+          { item: '조사 대상 범위', detail: '발파·굴착 영향권 내 공동주택, 단독주택, 상가, 공장, 축사, 옹벽, 문화재 및 지장물', note: '현장 여건별 반경 설정' },
+          { item: '정밀 측정 장비', detail: '균열폭 측정기(Crack Scale), 디지털 경사계, 정밀 수준기, 레이저 거리측정기, 고화질 카메라', note: '입회 확인서 동시 징구' },
+          { item: '납품 성과품', detail: '인접건물 사전조사 종합보고서, 호별 균열·기울기 조사표, 입면 전개도 및 원본 사진 파일', note: '착공 전 필수 제출 자료' }
+        ]
       }
     };
 
-    // 로컬 스토리지 키
-    const STORAGE_KEY = 'kr_institution_bbs_posts_v1';
+    /**
+     * 통합 기술자료 및 수행실적 샘플 데이터 (게시판 목록용)
+     */
+    const PROJECT_POSTS = [
+      {
+        id: 208,
+        serviceKey: 'blasting',
+        categoryName: '화약 발파',
+        title: '도심지 인접 구간 비전기 뇌관 및 정밀 제어발파 설계 적용 사례',
+        author: '발파설계팀',
+        date: '2026-12-04',
+        views: 312,
+        content: `도심지 주거지역 이격거리 35m 구간의 암반 절취를 위해 비전기 뇌관 다단 시차 배열과 정밀 제어발파 패턴을 적용한 설계 사례입니다.\n\n- 적용 공법: 정밀 제어발파 및 방호매트 다중 설치\n- 지발당 허용장약량: 시험발파 회귀분석 결과 반영 0.25kg 이하 통제\n- 결과: 전 공정 허용진동기준(0.2 cm/s) 이내 안정적 시공 완료`
+      },
+      {
+        id: 207,
+        serviceKey: 'monitoring',
+        categoryName: '소음진동 자동화 계측',
+        title: '터널 및 경사갱 발파 현장 실시간 소음·진동 자동화 계측(HB-1 연동) 구축',
+        author: '자동화계측팀',
+        date: '2026-11-29',
+        views: 284,
+        content: `터널 시·종점부 및 인접 보안물건 6개소에 무인 원격 소음·진동 자동화 계측 시스템을 구축하여 24시간 실시간 관제를 수행한 사례입니다.\n\n- 계측 항목: 진동속도(PPV, PVS), 진동레벨(dB(V)), 소음(dB(A), Z L10, Leq)\n- 경보 체계: 관리기준 80% 도달 시 현장소장 및 감리단 SMS 즉시 경보 발송`
+      },
+      {
+        id: 206,
+        serviceKey: 'testblast',
+        categoryName: '시험발파',
+        title: 'OO고속도로 건설공사 제O공구 시험발파 진동추정식 회귀분석 보고',
+        author: '기술연구소',
+        date: '2026-11-21',
+        views: 245,
+        content: `본 발파 착수 전 총 15회 단계별 시험발파를 수행하고 8개 지점 동시 계측 데이터를 자승근·삼승근 환산거리 회귀분석으로 해석하였습니다.\n\n- 도출 성과: 현장 암반 고유 진동상수(K) 및 감쇠지수(n) 산출\n- 활용: 이격거리별 지발당 허용장약량 조견표 수립 및 주민설명회 검증 자료 제출`
+      },
+      {
+        id: 205,
+        serviceKey: 'survey',
+        categoryName: '인접건물 사전조사',
+        title: '대규모 택지개발 착공 전 인접 주거·상가 142개동 사전 안전현황 정밀조사',
+        author: '안전진단팀',
+        date: '2026-11-12',
+        views: 198,
+        content: `발파 영향권 반경 200m 내 위치한 건축물 142개동에 대해 착공 전 내·외부 기존 균열 폭·길이 측정, 벽체 기울기 측량 및 소유주 입회 확인서를 작성하였습니다.`
+      },
+      {
+        id: 204,
+        serviceKey: 'construction',
+        categoryName: '시공',
+        title: '경사갱 및 지하 전력구 암반 구간 저진동 제어발파 책임 시공 실적',
+        author: '발파시공사업부',
+        date: '2026-11-03',
+        views: 276,
+        content: `지하 경사갱 굴착 구간의 여굴 최소화와 인접 지장물 보호를 위해 외곽공 스무스 블라스팅 및 심발부 정밀 시차 제어발파를 시공하여 무재해로 공정을 완료하였습니다.`
+      }
+    ];
 
-    // 애플리케이션 상태 변수
-    let posts = [];
-    let currentCategory = 'notice';
-    let currentSearchType = 'all';
-    let currentSearchKeyword = '';
-    let currentPage = 1;
-    const ITEMS_PER_PAGE = 8;
-    let currentViewingPostId = null;
+    const SERVICE_ORDER = ['blasting', 'construction', 'testblast', 'monitoring', 'survey'];
 
-    // 초기화 실행
+    // 초기 로드 시 메인(5대 사진 카드) 렌더링
     document.addEventListener('DOMContentLoaded', () => {
-      loadPostsFromStorage();
-      renderBoard();
+      renderOverviewCards();
+      renderOverviewBoard();
     });
 
-    // 저장소에서 데이터 불러오기
-    function loadPostsFromStorage() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          posts = JSON.parse(saved);
-        } else {
-          posts = [...INITIAL_POSTS];
-          savePostsToStorage();
-        }
-      } catch (e) {
-        posts = [...INITIAL_POSTS];
-      }
-    }
+    /**
+     * 메인 화면의 5대 핵심 메뉴 대형 사진 카드 렌더링
+     */
+    function renderOverviewCards() {
+      const grid = document.getElementById('photoCardsGrid');
+      grid.innerHTML = '';
 
-    function savePostsToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-      } catch (e) {
-        console.warn('로컬 스토리지 저장 실패:', e);
-      }
-    }
+      SERVICE_ORDER.forEach((key, index) => {
+        const item = SERVICE_DATA[key];
+        const fallbackUri = getFallbackSvgDataUri(item.title, item.engTitle);
 
-    // 초기 샘플 데이터 복원
-    function resetLocalPosts() {
-      posts = [...INITIAL_POSTS];
-      savePostsToStorage();
-      currentPage = 1;
-      currentSearchKeyword = '';
-      document.getElementById('searchKeyword').value = '';
-      document.getElementById('resetSearchBtn').classList.add('hidden');
-      renderBoard();
-      showToast('초기 샘플 게시글 목록으로 복원되었습니다.');
-    }
+        // 마지막 5번째 카드는 2열 그리드에서 넓게 강조 배치 (md:col-span-2)
+        const isLastFullCard = index === SERVICE_ORDER.length - 1;
 
-    // 홈으로 초기화
-    function resetToHome() {
-      switchCategory('notice');
-    }
+        const card = document.createElement('article');
+        card.className = `photo-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:border-[#0f2c59] transition-all duration-300 cursor-pointer flex flex-col ${isLastFullCard ? 'md:col-span-2 md:flex-row' : ''}`;
+        card.onclick = () => openServiceDetail(item.key);
 
-    // 좌측 LNB 및 카테고리 전환
-    function switchCategory(categoryKey) {
-      currentCategory = categoryKey;
-      currentPage = 1;
-      currentSearchKeyword = '';
-      document.getElementById('searchKeyword').value = '';
-      document.getElementById('resetSearchBtn').classList.add('hidden');
+        card.innerHTML = `
+          <div class="relative overflow-hidden bg-slate-900 ${isLastFullCard ? 'md:w-1/2 h-64 sm:h-72' : 'h-60 sm:h-64 w-full'} shrink-0">
+            <img
+              src="${item.heroImg}"
+              alt="${item.title} 현장 대표 사진"
+              onerror="this.onerror=null; this.src='${fallbackUri}';"
+              class="photo-card-img w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent"></div>
 
-      const meta = CATEGORY_META[categoryKey] || CATEGORY_META.notice;
+            <!-- 좌측 상단 파트 번호 배지 -->
+            <div class="absolute top-4 left-4 flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-[#0f2c59] text-white text-xs font-extrabold tracking-wide shadow-xs">
+                ${item.step}
+              </span>
+              <span class="px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-xs text-blue-100 text-xs font-medium">
+                ${item.cardBadge}
+              </span>
+            </div>
 
-      // 배너 및 브레드크럼, 본문 타이틀 갱신
-      document.getElementById('bannerSectionTitle').textContent = meta.parent;
-      document.getElementById('breadcrumbParent').textContent = meta.parent;
-      document.getElementById('breadcrumbCurrent').textContent = meta.title;
-      document.getElementById('lnbMainTitle').textContent = meta.parent;
-      document.getElementById('contentPageTitle').textContent = meta.title;
-      document.getElementById('contentPageSubtitle').textContent = meta.subtitle;
+            <!-- 사진 하단 타이틀 오버레이 -->
+            <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
+              <div>
+                <p class="text-[11px] text-blue-200 font-medium tracking-wider uppercase">${item.engTitle}</p>
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">${item.title}</h3>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-white/20 group-hover:bg-[#0f2c59] backdrop-blur-xs flex items-center justify-center transition">
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+              </span>
+            </div>
+          </div>
 
-      // LNB 활성화 스타일 업데이트
-      document.querySelectorAll('.lnb-item').forEach((btn) => {
-        const isActive = btn.dataset.lnb === categoryKey;
-        if (isActive) {
-          btn.className = 'lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-bold text-[#0f2c59] bg-blue-50/70 border-l-4 border-[#0f2c59] transition';
-          btn.querySelector('i').className = 'fa-solid fa-chevron-right text-xs text-[#0f2c59]';
-        } else {
-          btn.className = 'lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition';
-          btn.querySelector('i').className = 'fa-solid fa-chevron-right text-xs text-slate-400';
-        }
-      });
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                ${item.shortDesc}
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${item.keyPoints.slice(0, 3).map(kp => `
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">
+                    # ${kp.title}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
 
-      // 상단 GNB 활성화 스타일 업데이트
-      updateGnbActiveState(categoryKey);
+            <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-[#0f2c59]">
+              <span>상세 공법 설명 및 현장 사진 보기</span>
+              <span class="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                바로가기 <i class="fa-solid fa-chevron-right text-xs"></i>
+              </span>
+            </div>
+          </div>
+        `;
 
-      // 뷰 전환 (목록 뷰 표시)
-      showOnlyView('boardListView');
-      renderBoard();
-    }
-
-    // 기관소개 / 주요사업 등 정적 안내 메뉴 전환
-    function switchTopMenu(sectionName, subTitle) {
-      document.getElementById('bannerSectionTitle').textContent = sectionName;
-      document.getElementById('breadcrumbParent').textContent = sectionName;
-      document.getElementById('breadcrumbCurrent').textContent = subTitle;
-      document.getElementById('contentPageTitle').textContent = subTitle;
-      document.getElementById('contentPageSubtitle').textContent = `${sectionName} > ${subTitle} 상세 안내입니다.`;
-
-      document.getElementById('staticBadge').textContent = sectionName;
-      document.getElementById('staticHeading').textContent = subTitle;
-
-      updateGnbActiveState('');
-      showOnlyView('staticInfoView');
-    }
-
-    function updateGnbActiveState(activeKey) {
-      document.querySelectorAll('.gnb-btn').forEach((btn) => {
-        if (btn.dataset.gnb && btn.dataset.gnb === activeKey) {
-          btn.className = 'gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-bold text-[#0f2c59] bg-blue-50/80 transition';
-        } else {
-          btn.className = 'gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition';
-        }
+        grid.appendChild(card);
       });
     }
 
-    function showOnlyView(viewId) {
-      ['staticInfoView', 'boardListView', 'boardDetailView', 'boardWriteView'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (id === viewId) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
-      });
-    }
-
-    // 검색 처리
-    function handleSearch(event) {
-      event.preventDefault();
-      currentSearchType = document.getElementById('searchType').value;
-      currentSearchKeyword = document.getElementById('searchKeyword').value.trim();
-      currentPage = 1;
-
-      const resetBtn = document.getElementById('resetSearchBtn');
-      if (currentSearchKeyword) {
-        resetBtn.classList.remove('hidden');
-      } else {
-        resetBtn.classList.add('hidden');
-      }
-      renderBoard();
-    }
-
-    function resetSearch() {
-      currentSearchKeyword = '';
-      document.getElementById('searchKeyword').value = '';
-      document.getElementById('resetSearchBtn').classList.add('hidden');
-      currentPage = 1;
-      renderBoard();
-    }
-
-    // 현재 카테고리와 검색 조건에 맞는 게시글 필터링 및 정렬
-    function getFilteredPosts() {
-      const keyword = currentSearchKeyword.toLowerCase();
-
-      const filtered = posts.filter((post) => {
-        if (post.category !== currentCategory) return false;
-        if (!keyword) return true;
-
-        if (currentSearchType === 'title') {
-          return post.title.toLowerCase().includes(keyword);
-        } else if (currentSearchType === 'content') {
-          return post.content.toLowerCase().includes(keyword);
-        } else if (currentSearchType === 'author') {
-          return post.author.toLowerCase().includes(keyword);
-        } else {
-          return (
-            post.title.toLowerCase().includes(keyword) ||
-            post.content.toLowerCase().includes(keyword) ||
-            post.author.toLowerCase().includes(keyword)
-          );
-        }
-      });
-
-      // 공지글 상단 고정 후 최신 번호순 정렬
-      return filtered.sort((a, b) => {
-        if (a.isNotice !== b.isNotice) return a.isNotice ? -1 : 1;
-        return b.id - a.id;
-      });
-    }
-
-    // 게시판 테이블 및 페이지네이션 렌더링
-    function renderBoard() {
-      const filtered = getFilteredPosts();
-      const totalCount = filtered.length;
-      const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
-
-      if (currentPage > totalPages) currentPage = totalPages;
-
-      document.getElementById('totalCountText').textContent = totalCount;
-      document.getElementById('currentPageText').textContent = currentPage;
-      document.getElementById('totalPageText').textContent = totalPages;
-
-      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
-      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
-
-      const tbody = document.getElementById('boardTableBody');
+    /**
+     * 메인 하단 통합 게시판 렌더링
+     */
+    function renderOverviewBoard() {
+      const tbody = document.getElementById('overviewBoardBody');
       tbody.innerHTML = '';
 
-      if (pageItems.length === 0) {
-        tbody.innerHTML = `
+      PROJECT_POSTS.forEach((post, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition cursor-pointer';
+        tr.onclick = () => openPostModal(post.id);
+
+        tr.innerHTML = `
+          <td class="py-3 px-3 text-center text-slate-500">${PROJECT_POSTS.length - idx}</td>
+          <td class="py-3 px-3 text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-blue-50 text-[#0f2c59] border border-blue-100 text-xs font-semibold">
+              ${post.categoryName}
+            </span>
+          </td>
+          <td class="py-3 px-4 font-medium text-slate-800 hover:text-[#0f2c59]">
+            <span class="line-clamp-1">${post.title}</span>
+          </td>
+          <td class="py-3 px-3 text-center text-slate-500 text-xs sm:text-sm hidden sm:table-cell">${post.date}</td>
+          <td class="py-3 px-3 text-center text-slate-500 hidden md:table-cell">${post.views}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /**
+     * 메인(전체분야 사진 카드) 뷰로 전환
+     */
+    function showOverview() {
+      document.getElementById('overviewSection').classList.remove('hidden');
+      document.getElementById('detailSection').classList.add('hidden');
+
+      document.getElementById('bannerMainTitle').textContent = '주요 사업분야 안내';
+      document.getElementById('bannerSubDesc').textContent =
+        '화약 발파 설계·시공부터 시험발파, 실시간 소음·진동 자동화 계측, 인접건물 사전조사까지 원스톱 엔지니어링 솔루션을 제공합니다.';
+      document.getElementById('breadcrumbCurrent').textContent = '전체분야 한눈에 보기';
+
+      updateActiveMenus('overview');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 5대 핵심 메뉴 중 특정 분야 상세 페이지로 전환
+     */
+    function openServiceDetail(serviceKey) {
+      const data = SERVICE_DATA[serviceKey];
+      if (!data) return;
+
+      document.getElementById('overviewSection').classList.add('hidden');
+      document.getElementById('detailSection').classList.remove('hidden');
+
+      // 배너 및 브레드크럼 업데이트
+      document.getElementById('bannerMainTitle').textContent = data.title;
+      document.getElementById('bannerSubDesc').textContent = data.shortDesc;
+      document.getElementById('breadcrumbCurrent').textContent = data.title;
+
+      // 상세 헤더 업데이트
+      document.getElementById('detailStepBadge').textContent = data.step;
+      document.getElementById('detailEngTag').textContent = data.engTitle;
+      document.getElementById('detailPageTitle').textContent = data.title;
+
+      // 대표 히어로 이미지 및 캡션 업데이트
+      const heroImgEl = document.getElementById('detailHeroImg');
+      heroImgEl.onerror = function () {
+        this.onerror = null;
+        this.src = getFallbackSvgDataUri(data.title, data.engTitle);
+      };
+      heroImgEl.src = data.heroImg;
+      heroImgEl.alt = `${data.title} 대표 현장 사진`;
+      document.getElementById('detailHeroCaption').textContent = data.heroCaption;
+      document.getElementById('detailHeroHeadline').textContent = data.heroHeadline;
+
+      // 상세 기술 설명 및 4대 핵심 수행 항목 렌더링
+      document.getElementById('detailOverviewText').textContent = data.overview;
+      const kpGrid = document.getElementById('detailKeyPointsGrid');
+      kpGrid.innerHTML = data.keyPoints.map((kp, idx) => `
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs">
+          <div class="flex items-center gap-2 text-[#0f2c59] font-bold text-sm sm:text-base mb-1.5">
+            <span class="w-6 h-6 rounded-full bg-[#0f2c59] text-white text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span>${kp.title}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-8">
+            ${kp.desc}
+          </p>
+        </div>
+      `).join('');
+
+      // 관련 사진 갤러리 렌더링
+      const galleryGrid = document.getElementById('detailGalleryGrid');
+      galleryGrid.innerHTML = data.gallery.map((gItem) => {
+        const fb = getFallbackSvgDataUri(gItem.title, data.title);
+        return `
+          <figure class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+            <div class="h-56 w-full overflow-hidden bg-slate-100">
+              <img
+                src="${gItem.img}"
+                alt="${gItem.title}"
+                onerror="this.onerror=null; this.src='${fb}';"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <figcaption class="p-4">
+              <p class="font-bold text-slate-900 text-sm sm:text-base">${gItem.title}</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">${gItem.desc}</p>
+            </figcaption>
+          </figure>
+        `;
+      }).join('');
+
+      // 기술 기준 및 성과품 표 렌더링
+      const specTbody = document.getElementById('detailSpecTableBody');
+      specTbody.innerHTML = data.specs.map((sp) => `
+        <tr>
+          <th scope="row" class="py-3.5 px-4 bg-slate-50/70 font-semibold text-slate-800 border-r border-slate-200">${sp.item}</th>
+          <td class="py-3.5 px-4 text-slate-700">${sp.detail}</td>
+          <td class="py-3.5 px-4 text-slate-500 text-xs sm:text-sm">${sp.note}</td>
+        </tr>
+      `).join('');
+
+      // 해당 분야 관련 실적 게시판 렌더링
+      document.getElementById('detailRelatedBoardTitle').textContent = `[${data.title}] 분야 주요 수행 실적 및 기술자료`;
+      const relatedPosts = PROJECT_POSTS.filter((p) => p.serviceKey === serviceKey);
+      const relTbody = document.getElementById('detailRelatedBoardBody');
+
+      if (relatedPosts.length === 0) {
+        relTbody.innerHTML = `
           <tr>
-            <td colspan="6" class="py-16 text-center text-slate-400">
-              <i class="fa-regular fa-folder-open text-3xl mb-2 block"></i>
-              등록된 게시물이 없거나 검색 결과가 없습니다.
-            </td>
+            <td colspan="4" class="py-8 text-center text-slate-400">등록된 실적 자료가 없습니다.</td>
           </tr>
         `;
       } else {
-        // 일반 글 번호 계산용
-        const nonNoticeList = filtered.filter((p) => !p.isNotice);
-
-        pageItems.forEach((post) => {
-          const tr = document.createElement('tr');
-          tr.className = post.isNotice
-            ? 'bg-blue-50/40 hover:bg-blue-50/80 transition cursor-pointer'
-            : 'hover:bg-slate-50 transition cursor-pointer';
-          tr.onclick = () => openPostDetail(post.id);
-
-          // 번호 또는 공지 배지
-          let numCell = '';
-          if (post.isNotice) {
-            numCell = `<span class="inline-block px-2 py-0.5 rounded bg-[#0f2c59] text-white text-xs font-bold">공지</span>`;
-          } else {
-            const idxInNonNotice = nonNoticeList.findIndex((item) => item.id === post.id);
-            const displayNum = nonNoticeList.length - idxInNonNotice;
-            numCell = `<span class="text-slate-500">${displayNum}</span>`;
-          }
-
-          // 새글(N) 배지 & 댓글수
-          const newBadge = post.isNew
-            ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-xs bg-red-500 text-white text-[10px] font-bold ml-1.5 shrink-0">N</span>`
-            : '';
-          const commentBadge = post.commentCount > 0
-            ? `<span class="text-blue-700 font-semibold text-xs ml-1.5">[${post.commentCount}]</span>`
-            : '';
-
-          // 첨부파일 아이콘
-          const fileIcon = post.attachment
-            ? `<i class="fa-solid fa-paperclip text-slate-500" title="${escapeHtml(post.attachment)}"></i>`
-            : `<span class="text-slate-300">-</span>`;
-
-          tr.innerHTML = `
-            <td class="py-3.5 px-3 text-center whitespace-nowrap">${numCell}</td>
-            <td class="py-3.5 px-4">
-              <div class="flex items-center">
-                <span class="${post.isNotice ? 'font-bold text-slate-900' : 'font-medium text-slate-800'} hover:text-[#0f2c59] line-clamp-1">
-                  ${escapeHtml(post.title)}
-                </span>
-                ${commentBadge}
-                ${newBadge}
-              </div>
-              <div class="mt-1 flex items-center gap-3 text-xs text-slate-400 md:hidden">
-                <span>${escapeHtml(post.author)}</span>
-                <span>조회 ${post.views}</span>
-              </div>
-            </td>
-            <td class="py-3.5 px-3 text-center hidden sm:table-cell">${fileIcon}</td>
-            <td class="py-3.5 px-3 text-center text-slate-600 hidden md:table-cell whitespace-nowrap">${escapeHtml(post.author)}</td>
-            <td class="py-3.5 px-3 text-center text-slate-500 text-xs sm:text-sm whitespace-nowrap">${escapeHtml(post.date)}</td>
-            <td class="py-3.5 px-3 text-center text-slate-500 hidden sm:table-cell whitespace-nowrap">${post.views}</td>
-          `;
-          tbody.appendChild(tr);
-        });
+        relTbody.innerHTML = relatedPosts.map((post, idx) => `
+          <tr class="hover:bg-slate-50 transition cursor-pointer" onclick="openPostModal(${post.id})">
+            <td class="py-3 px-3 text-center text-slate-500">${relatedPosts.length - idx}</td>
+            <td class="py-3 px-4 font-medium text-slate-800 hover:text-[#0f2c59]">${post.title}</td>
+            <td class="py-3 px-3 text-center text-slate-500 hidden sm:table-cell">${post.author}</td>
+            <td class="py-3 px-3 text-center text-slate-500 text-xs sm:text-sm">${post.date}</td>
+          </tr>
+        `).join('');
       }
 
-      renderPagination(totalPages);
+      updateActiveMenus(serviceKey);
+      window.scrollTo({ top: 140, behavior: 'smooth' });
     }
 
-    // 페이지네이션 렌더링
-    function renderPagination(totalPages) {
-      const container = document.getElementById('paginationContainer');
-      container.innerHTML = '';
-
-      const createBtn = (label, targetPage, disabled, active) => {
-        const li = document.createElement('li');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.innerHTML = label;
-        btn.disabled = disabled;
-
-        if (active) {
-          btn.className = 'w-9 h-9 rounded-lg bg-[#0f2c59] text-white text-sm font-bold shadow-xs';
-        } else if (disabled) {
-          btn.className = 'w-9 h-9 rounded-lg border border-slate-200 text-slate-300 text-sm cursor-not-allowed';
+    /**
+     * GNB 및 좌측 LNB 메뉴 활성화 상태 동기화
+     */
+    function updateActiveMenus(activeKey) {
+      document.querySelectorAll('.gnb-btn').forEach((btn) => {
+        if (btn.dataset.gnb === activeKey) {
+          btn.className = 'gnb-btn px-3.5 py-2.5 rounded-lg text-[15px] font-bold text-[#0f2c59] bg-blue-50 transition';
         } else {
-          btn.className = 'w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-700 text-sm hover:bg-slate-50 hover:border-slate-300 transition';
-          btn.onclick = () => {
-            currentPage = targetPage;
-            renderBoard();
-          };
+          btn.className = 'gnb-btn px-3.5 py-2.5 rounded-lg text-[15px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition';
         }
-        li.appendChild(btn);
-        return li;
+      });
+
+      document.querySelectorAll('.lnb-item').forEach((btn) => {
+        const icon = btn.querySelector('i');
+        if (btn.dataset.lnb === activeKey) {
+          btn.className = 'lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-bold text-[#0f2c59] bg-blue-50/80 border-l-4 border-[#0f2c59] transition';
+          if (icon) icon.className = 'fa-solid fa-chevron-right text-xs text-[#0f2c59]';
+        } else {
+          btn.className = 'lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition';
+          if (icon) icon.className = 'fa-solid fa-chevron-right text-xs text-slate-400';
+        }
+      });
+    }
+
+    /**
+     * 실적 게시글 상세 모달 열기
+     */
+    function openPostModal(postId) {
+      const post = PROJECT_POSTS.find((p) => p.id === postId);
+      if (!post) return;
+
+      post.views += 1;
+      document.getElementById('modalPostCategory').textContent = post.categoryName;
+      document.getElementById('modalPostTitle').textContent = post.title;
+      document.getElementById('modalPostAuthor').textContent = post.author;
+      document.getElementById('modalPostDate').textContent = post.date;
+      document.getElementById('modalPostViews').textContent = post.views;
+      document.getElementById('modalPostBody').textContent = post.content;
+
+      const goBtn = document.getElementById('modalGoServiceBtn');
+      goBtn.onclick = () => {
+        closeModal('postDetailModal');
+        openServiceDetail(post.serviceKey);
       };
 
-      container.appendChild(createBtn('<i class="fa-solid fa-angles-left text-xs"></i>', 1, currentPage === 1, false));
-      container.appendChild(createBtn('<i class="fa-solid fa-chevron-left text-xs"></i>', currentPage - 1, currentPage === 1, false));
-
-      for (let i = 1; i <= totalPages; i++) {
-        container.appendChild(createBtn(String(i), i, false, i === currentPage));
-      }
-
-      container.appendChild(createBtn('<i class="fa-solid fa-chevron-right text-xs"></i>', currentPage + 1, currentPage === totalPages, false));
-      container.appendChild(createBtn('<i class="fa-solid fa-angles-right text-xs"></i>', totalPages, currentPage === totalPages, false));
+      openModal('postDetailModal');
+      renderOverviewBoard();
     }
 
-    // 게시글 상세 보기 열기
-    function openPostDetail(postId) {
-      const postIndex = posts.findIndex((p) => p.id === postId);
-      if (postIndex === -1) return;
-
-      // 조회수 증가 및 저장
-      posts[postIndex].views += 1;
-      savePostsToStorage();
-
-      const post = posts[postIndex];
-      currentViewingPostId = post.id;
-
-      const meta = CATEGORY_META[post.category] || CATEGORY_META.notice;
-      document.getElementById('detailCategoryTag').textContent = meta.title;
-      document.getElementById('detailTitle').textContent = post.title;
-      document.getElementById('detailAuthor').textContent = post.author;
-      document.getElementById('detailDate').textContent = post.date;
-      document.getElementById('detailViews').textContent = post.views;
-      document.getElementById('detailContent').textContent = post.content;
-
-      const noticeBadge = document.getElementById('detailBadge');
-      if (post.isNotice) {
-        noticeBadge.classList.remove('hidden');
-      } else {
-        noticeBadge.classList.add('hidden');
-      }
-
-      const attachBox = document.getElementById('detailAttachmentBox');
-      if (post.attachment) {
-        attachBox.classList.remove('hidden');
-        document.getElementById('detailFileName').textContent = post.attachment;
-      } else {
-        attachBox.classList.add('hidden');
-      }
-
-      // 이전글 / 다음글 연결 (현재 카테고리 내 정렬 순서 기준)
-      const list = getFilteredPosts();
-      const idxInList = list.findIndex((p) => p.id === post.id);
-      const prevPost = idxInList > 0 ? list[idxInList - 1] : null;
-      const nextPost = idxInList < list.length - 1 ? list[idxInList + 1] : null;
-
-      const prevBtn = document.getElementById('prevPostBtn');
-      if (prevPost) {
-        prevBtn.textContent = prevPost.title;
-        prevBtn.disabled = false;
-        prevBtn.onclick = () => openPostDetail(prevPost.id);
-      } else {
-        prevBtn.textContent = '이전 게시글이 없습니다.';
-        prevBtn.disabled = true;
-        prevBtn.onclick = null;
-      }
-
-      const nextBtn = document.getElementById('nextPostBtn');
-      if (nextPost) {
-        nextBtn.textContent = nextPost.title;
-        nextBtn.disabled = false;
-        nextBtn.onclick = () => openPostDetail(nextPost.id);
-      } else {
-        nextBtn.textContent = '다음 게시글이 없습니다.';
-        nextBtn.disabled = true;
-        nextBtn.onclick = null;
-      }
-
-      showOnlyView('boardDetailView');
-      window.scrollTo({ top: 180, behavior: 'smooth' });
-    }
-
-    function backToList() {
-      showOnlyView('boardListView');
-      renderBoard();
-    }
-
-    // 현재 보고 있는 게시글 삭제 (로컬 테스트용)
-    function deleteCurrentPost() {
-      if (!currentViewingPostId) return;
-      posts = posts.filter((p) => p.id !== currentViewingPostId);
-      savePostsToStorage();
-      showToast('게시글이 삭제되었습니다.');
-      backToList();
-    }
-
-    // 글쓰기 뷰 열기
-    function openWriteView() {
-      document.getElementById('postCategory').value = currentCategory;
-      document.getElementById('postTitle').value = '';
-      document.getElementById('postAttachment').value = '';
-      document.getElementById('postContent').value = '';
-      document.getElementById('postIsNotice').checked = false;
-      showOnlyView('boardWriteView');
-    }
-
-    // 새 게시글 등록
-    function submitNewPost(event) {
+    function submitConsultForm(event) {
       event.preventDefault();
-
-      const category = document.getElementById('postCategory').value;
-      const author = document.getElementById('postAuthor').value.trim() || '관리자';
-      const title = document.getElementById('postTitle').value.trim();
-      const attachment = document.getElementById('postAttachment').value.trim();
-      const content = document.getElementById('postContent').value.trim();
-      const isNotice = document.getElementById('postIsNotice').checked;
-
-      if (!title || !content) return;
-
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, '0');
-      const dd = String(today.getDate()).padStart(2, '0');
-
-      const maxId = posts.reduce((max, p) => Math.max(max, p.id), 1000);
-      const newPost = {
-        id: maxId + 1,
-        category,
-        isNotice,
-        isNew: true,
-        title,
-        author,
-        date: `${yyyy}-${mm}-${dd}`,
-        views: 1,
-        commentCount: 0,
-        attachment,
-        content
-      };
-
-      posts.unshift(newPost);
-      savePostsToStorage();
-
-      showToast('새 게시글이 등록되었습니다.');
-      switchCategory(category);
+      closeModal('consultModal');
+      showToast('기술·견적 상담 요청이 접수되었습니다. 담당 기술진이 빠르게 연락드리겠습니다.');
     }
 
-    // 첨부파일 다운로드 시뮬레이션
-    function simulateDownload() {
-      const fileName = document.getElementById('detailFileName').textContent;
-      showToast(`'${fileName}' 파일 다운로드를 시작합니다. (실제 파일은 저장소 업로드 후 경로 연결)`);
-    }
-
-    // 모바일 메뉴 토글
     function toggleMobileMenu() {
-      const panel = document.getElementById('mobileMenuPanel');
-      panel.classList.toggle('hidden');
+      document.getElementById('mobileMenuPanel').classList.toggle('hidden');
     }
 
-    // 모달 열기 / 닫기
-    function openModal(modalId) {
-      document.getElementById(modalId).classList.remove('hidden');
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
     }
 
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.add('hidden');
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
     }
 
-    // 토스트 알림 표시
     let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toastMessage');
-      document.getElementById('toastText').textContent = message;
-      toast.classList.remove('hidden');
-
+    function showToast(msg) {
+      const el = document.getElementById('toastMessage');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3200);
-    }
-
-    // XSS 방지용 이스케이프 유틸
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
   </script>
 </body>
