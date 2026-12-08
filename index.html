@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국표준정보협회 | 알림마당 - 공지사항</title>
+
+  <!-- Tailwind CSS CDN (별도 설치 없이 즉시 스타일 적용) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans KR & Inter (한국형 공공기관/협회 표준 가독성 폰트) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 아이콘 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0f2c59',
+              blue: '#1d4ed8',
+              sky: '#eff6ff',
+              border: '#d1d5db',
+              light: '#f8fafc'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 커스텀 스크롤바 및 테이블 세부 스타일 보완 */
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+      word-break: keep-all;
+    }
+
+    /* 한국형 기관 게시판 테이블 상단 굵은 네이비 라인 */
+    .bbs-table {
+      border-top: 2px solid #0f2c59;
+    }
+
+    /* 말줄임 처리 */
+    .line-clamp-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 모달 및 드롭다운 애니메이션 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-800">
+
+  <!-- =====================================================================
+       1. 최상단 유틸리티 바 (Top Utility Bar)
+       ===================================================================== -->
+  <div class="bg-slate-100 border-b border-slate-200 text-xs text-slate-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="hidden sm:flex items-center space-x-2 text-slate-500">
+        <span class="inline-block w-2 h-2 rounded-full bg-blue-700"></span>
+        <span>공식 정보포털 및 통합 게시판 서비스</span>
+      </div>
+      <div class="flex items-center space-x-4 ml-auto">
+        <button type="button" onclick="resetToHome()" class="hover:text-blue-800 transition flex items-center gap-1">
+          <i class="fa-solid fa-house text-[11px]"></i> 홈
+        </button>
+        <span class="text-slate-300">|</span>
+        <button type="button" onclick="openModal('loginModal')" class="hover:text-blue-800 transition flex items-center gap-1">
+          <i class="fa-solid fa-lock text-[11px]"></i> 관리자 로그인
+        </button>
+        <span class="text-slate-300">|</span>
+        <button type="button" onclick="openModal('sitemapModal')" class="hover:text-blue-800 transition flex items-center gap-1">
+          <i class="fa-solid fa-sitemap text-[11px]"></i> 사이트맵
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. 메인 헤더 및 GNB (Global Navigation Bar)
+       ※ 기관명 및 로고 텍스트는 아래 주석 부분을 수정하세요.
+       ===================================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- [수정 포인트 1] 기관명 / 로고 영역 -->
+        <a href="javascript:void(0)" onclick="resetToHome()" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-lg bg-[#0f2c59] text-white flex items-center justify-center shadow-sm group-hover:bg-blue-800 transition">
+            <i class="fa-solid fa-building-columns text-xl"></i>
+          </div>
+          <div>
+            <!-- 기관 국문 명칭 -->
+            <span id="siteOrgName" class="block text-xl sm:text-2xl font-bold tracking-tight text-[#0f2c59]">
+              한국표준정보협회
+            </span>
+            <!-- 기관 영문 서브 명칭 -->
+            <span id="siteOrgSubName" class="block text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+              KOREA STANDARD INFORMATION ASSOCIATION
+            </span>
+          </div>
+        </a>
+
+        <!-- 데스크톱 메인 메뉴 (GNB) -->
+        <nav class="hidden lg:flex items-center space-x-1" aria-label="주 메뉴">
+          <button type="button" onclick="switchTopMenu('기관소개', '인사말')" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            기관소개
+          </button>
+          <button type="button" onclick="switchTopMenu('주요사업', '정책연구·지원')" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            주요사업
+          </button>
+          <button type="button" onclick="switchCategory('notice')" data-gnb="notice" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-bold text-[#0f2c59] bg-blue-50/80 transition">
+            공지사항
+          </button>
+          <button type="button" onclick="switchCategory('archive')" data-gnb="archive" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            자료실
+          </button>
+          <button type="button" onclick="switchCategory('press')" data-gnb="press" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            정보마당
+          </button>
+          <button type="button" onclick="switchCategory('faq')" data-gnb="faq" class="gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition">
+            참여마당
+          </button>
+        </nav>
+
+        <!-- 우측 전체메뉴 / 모바일 햄버거 버튼 -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openModal('sitemapModal')" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-[#0f2c59] transition" title="전체메뉴">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition" aria-label="모바일 메뉴 열기">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobileMenuPanel" class="hidden lg:hidden bg-white border-t border-slate-200 shadow-lg">
+      <div class="px-4 py-3 space-y-1">
+        <button type="button" onclick="switchTopMenu('기관소개', '인사말'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">기관소개</button>
+        <button type="button" onclick="switchTopMenu('주요사업', '정책연구·지원'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">주요사업</button>
+        <button type="button" onclick="switchCategory('notice'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-semibold text-[#0f2c59] bg-blue-50">공지사항</button>
+        <button type="button" onclick="switchCategory('press'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">보도자료</button>
+        <button type="button" onclick="switchCategory('archive'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">자료실</button>
+        <button type="button" onclick="switchCategory('forms'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">서식다운로드</button>
+        <button type="button" onclick="switchCategory('faq'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">FAQ (자주묻는질문)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. 서브 비주얼 배너 & 브레드크럼 (Sub Visual Banner & Breadcrumb)
+       ===================================================================== -->
+  <section class="relative bg-gradient-to-r from-[#0b2246] via-[#0f2c59] to-[#1e40af] text-white overflow-hidden">
+    <!-- 배경 기하학적 패턴 장식 -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-white/15 text-blue-100 text-xs font-medium tracking-wide mb-2">
+            INFORMATION &amp; NOTICE PORTAL
+          </span>
+          <h1 id="bannerSectionTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">
+            알림마당
+          </h1>
+          <p id="bannerSectionDesc" class="mt-1.5 text-sm sm:text-base text-blue-100/90">
+            기관의 주요 소식과 공지사항, 표준 자료 및 안내 문서를 신속하게 전해드립니다.
+          </p>
+        </div>
+
+        <!-- 현재 위치 경로 (Breadcrumb) -->
+        <nav aria-label="현재 위치" class="inline-flex items-center flex-wrap gap-2 text-xs sm:text-sm bg-black/20 backdrop-blur-xs px-3.5 py-2 rounded-lg border border-white/10">
+          <a href="javascript:void(0)" onclick="resetToHome()" class="text-blue-200 hover:text-white transition flex items-center gap-1">
+            <i class="fa-solid fa-house text-xs"></i> 홈
+          </a>
+          <i class="fa-solid fa-chevron-right text-[10px] text-blue-300/70"></i>
+          <span id="breadcrumbParent" class="text-blue-100">알림마당</span>
+          <i class="fa-solid fa-chevron-right text-[10px] text-blue-300/70"></i>
+          <span id="breadcrumbCurrent" class="font-semibold text-white">공지사항</span>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. 2단 레이아웃 본문 (좌측 LNB 사이드바 + 우측 메인 게시판)
+       ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      <!-- [좌측 LNB 사이드바] -->
+      <aside class="w-full lg:w-64 shrink-0">
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+          <!-- LNB 상단 타이틀 박스 -->
+          <div class="bg-[#0f2c59] text-white px-5 py-6">
+            <p class="text-xs text-blue-200 uppercase tracking-wider mb-1">COMMUNITY</p>
+            <h2 id="lnbMainTitle" class="text-xl font-bold">알림마당</h2>
+          </div>
+
+          <!-- LNB 하위 메뉴 리스트 -->
+          <ul id="lnbMenuList" class="divide-y divide-slate-100">
+            <li>
+              <button type="button" onclick="switchCategory('notice')" data-lnb="notice" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-bold text-[#0f2c59] bg-blue-50/70 border-l-4 border-[#0f2c59] transition">
+                <span>공지사항</span>
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="switchCategory('press')" data-lnb="press" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
+                <span>보도자료</span>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="switchCategory('archive')" data-lnb="archive" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
+                <span>자료실</span>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="switchCategory('forms')" data-lnb="forms" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
+                <span>서식다운로드</span>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="switchCategory('faq')" data-lnb="faq" class="lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition">
+                <span>FAQ</span>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 좌측 하단 고객센터 / 문의 안내 배너 -->
+        <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <div class="flex items-center gap-2.5 text-[#0f2c59] font-bold text-sm mb-2">
+            <i class="fa-solid fa-headset text-base"></i>
+            <span>안내 및 문의처</span>
+          </div>
+          <p class="text-xl font-bold text-slate-900 tracking-tight">02-1234-5678</p>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+            평일 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00)<br />
+            주말 및 법정공휴일 휴무
+          </p>
+        </div>
+      </aside>
+
+      <!-- [우측 메인 콘텐츠 영역] -->
+      <div class="flex-1 min-w-0">
+
+        <!-- 우측 콘텐츠 헤더 타이틀 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-4 mb-6 gap-2">
+          <div>
+            <h3 id="contentPageTitle" class="text-2xl font-bold text-slate-900">공지사항</h3>
+            <p id="contentPageSubtitle" class="text-sm text-slate-500 mt-1">
+              협회의 주요 공지 및 사업 안내 게시물을 확인하실 수 있습니다.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i> 인쇄
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 1: 정적 안내 페이지 뷰 (기관소개 / 주요사업 클릭 시 표시)
+             =============================================================== -->
+        <div id="staticInfoView" class="hidden animate-fade-in">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#0f2c59] text-white text-xs font-semibold" id="staticBadge">기관안내</span>
+              <h4 class="text-xl font-bold text-slate-900" id="staticHeading">인사말 및 설립목적</h4>
+            </div>
+            <div id="staticBody" class="space-y-4 text-slate-700 leading-relaxed text-[15px]">
+              <p>
+                안녕하십니까. <strong>한국표준정보협회</strong> 홈페이지를 방문해 주신 여러분을 진심으로 환영합니다.
+              </p>
+              <p>
+                본 기관은 산업 표준화, 정보 교류 촉진, 전문 인력 양성 및 정책 연구를 통해 국가 경쟁력 강화와 회원사의 지속 가능한 발전에 기여하고자 설립되었습니다.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                  <div class="text-[#0f2c59] font-bold mb-1"><i class="fa-solid fa-check-circle mr-1"></i> 표준 연구·보급</div>
+                  <p class="text-xs text-slate-500">분야별 기술 표준 가이드라인 제정 및 실무 지침 보급</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                  <div class="text-[#0f2c59] font-bold mb-1"><i class="fa-solid fa-check-circle mr-1"></i> 교육·자격 지원</div>
+                  <p class="text-xs text-slate-500">실무 전문가 양성을 위한 정기 세미나 및 교육과정 운영</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200">
+                  <div class="text-[#0f2c59] font-bold mb-1"><i class="fa-solid fa-check-circle mr-1"></i> 정보 네트워크</div>
+                  <p class="text-xs text-slate-500">산·학·연 협력 네트워크 구축 및 최신 동향 자료 제공</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-200 flex justify-end">
+              <button type="button" onclick="switchCategory('notice')" class="px-4 py-2 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition">
+                공지사항 게시판으로 이동
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 2: 게시판 목록 뷰 (List View)
+             =============================================================== -->
+        <div id="boardListView" class="animate-fade-in">
+
+          <!-- 상단 검색 바 & 총 게시물 수 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="text-sm text-slate-600 flex items-center gap-2">
+              <span>총 <strong id="totalCountText" class="text-[#0f2c59] font-bold">0</strong>건</span>
+              <span class="text-slate-300">|</span>
+              <span>현재 페이지 <strong id="currentPageText" class="text-slate-800">1</strong> / <span id="totalPageText">1</span></span>
+            </div>
+
+            <form id="searchForm" onsubmit="handleSearch(event)" class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
+              <select id="searchType" aria-label="검색 조건" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:border-[#0f2c59]">
+                <option value="all">전체</option>
+                <option value="title">제목</option>
+                <option value="content">내용</option>
+                <option value="author">작성자</option>
+              </select>
+              <input
+                type="text"
+                id="searchKeyword"
+                placeholder="검색어를 입력하세요"
+                class="flex-1 sm:w-56 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#0f2c59]"
+              />
+              <button type="submit" class="px-4 py-2 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition shrink-0 flex items-center gap-1.5">
+                <i class="fa-solid fa-magnifying-glass text-xs"></i> 검색
+              </button>
+              <button type="button" id="resetSearchBtn" onclick="resetSearch()" class="hidden px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-600 text-sm hover:bg-slate-100 transition shrink-0">
+                초기화
+              </button>
+            </form>
+          </div>
+
+          <!-- 표준 한국형 게시판 테이블 -->
+          <div class="overflow-x-auto rounded-lg border-b border-slate-200">
+            <table class="bbs-table w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
+                <tr>
+                  <th scope="col" class="py-3.5 px-3 text-center w-16">번호</th>
+                  <th scope="col" class="py-3.5 px-4">제목</th>
+                  <th scope="col" class="py-3.5 px-3 text-center w-16 hidden sm:table-cell">첨부</th>
+                  <th scope="col" class="py-3.5 px-3 text-center w-28 hidden md:table-cell">작성자</th>
+                  <th scope="col" class="py-3.5 px-3 text-center w-28">등록일</th>
+                  <th scope="col" class="py-3.5 px-3 text-center w-20 hidden sm:table-cell">조회</th>
+                </tr>
+              </thead>
+              <tbody id="boardTableBody" class="divide-y divide-slate-200 bg-white">
+                <!-- JavaScript로 게시글 행이 렌더링됩니다 -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 하단 버튼 영역 (글쓰기 테스트 & 로컬 데이터 초기화) -->
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="resetLocalPosts()" class="px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-500 hover:bg-slate-50 transition" title="브라우저에 임시 저장된 테스트 글을 초기 상태로 되돌립니다">
+              <i class="fa-solid fa-rotate-left mr-1"></i> 초기 샘플 데이터 복원
+            </button>
+
+            <button type="button" onclick="openWriteView()" class="px-5 py-2.5 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition shadow-xs flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square"></i> 글쓰기 (테스트)
+            </button>
+          </div>
+
+          <!-- 페이지네이션 (Pagination) -->
+          <nav aria-label="페이지 탐색" class="mt-6 flex justify-center">
+            <ul id="paginationContainer" class="inline-flex items-center space-x-1">
+              <!-- JavaScript로 페이지 번호 버튼이 렌더링됩니다 -->
+            </ul>
+          </nav>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 3: 게시글 상세 보기 뷰 (Detail View)
+             =============================================================== -->
+        <div id="boardDetailView" class="hidden animate-fade-in">
+          <div class="border-t-2 border-[#0f2c59] border-b border-slate-300 bg-white">
+            <!-- 상세 헤더 (제목 및 메타 정보) -->
+            <div class="bg-slate-50/80 px-5 py-5 border-b border-slate-200">
+              <div class="flex items-center gap-2 mb-2">
+                <span id="detailBadge" class="hidden px-2 py-0.5 rounded text-xs font-bold bg-[#0f2c59] text-white">공지</span>
+                <span id="detailCategoryTag" class="px-2.5 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-semibold">공지사항</span>
+              </div>
+              <h4 id="detailTitle" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                게시글 제목 영역
+              </h4>
+              <div class="mt-3 pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-slate-500">
+                <span><strong class="text-slate-700 font-medium">작성자:</strong> <span id="detailAuthor">관리자</span></span>
+                <span><strong class="text-slate-700 font-medium">등록일:</strong> <span id="detailDate">2026-12-01</span></span>
+                <span><strong class="text-slate-700 font-medium">조회수:</strong> <span id="detailViews">0</span></span>
+              </div>
+            </div>
+
+            <!-- 첨부파일 영역 -->
+            <div id="detailAttachmentBox" class="hidden px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <div class="flex items-center gap-2 text-slate-700">
+                <i class="fa-solid fa-paperclip text-blue-700"></i>
+                <span class="font-medium">첨부파일:</span>
+                <span id="detailFileName" class="text-slate-600 underline">안내문_2026.pdf</span>
+              </div>
+              <button type="button" onclick="simulateDownload()" class="px-3 py-1 rounded-md bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-800 border border-slate-200 text-xs font-medium transition flex items-center gap-1.5">
+                <i class="fa-solid fa-download"></i> 다운로드
+              </button>
+            </div>
+
+            <!-- 본문 내용 영역 -->
+            <div id="detailContent" class="px-5 py-8 min-h-[240px] text-[15px] text-slate-800 leading-relaxed whitespace-pre-line">
+              본문 내용이 여기에 표시됩니다.
+            </div>
+          </div>
+
+          <!-- 이전글 / 다음글 네비게이션 -->
+          <div class="mt-6 border-t border-b border-slate-200 divide-y divide-slate-200 text-sm">
+            <div class="flex items-center px-4 py-3 bg-white hover:bg-slate-50 transition">
+              <span class="w-24 shrink-0 font-semibold text-slate-600 flex items-center gap-1.5">
+                <i class="fa-solid fa-chevron-up text-xs text-slate-400"></i> 이전글
+              </span>
+              <button type="button" id="prevPostBtn" class="text-left text-slate-700 hover:text-[#0f2c59] line-clamp-1">
+                이전 게시글이 없습니다.
+              </button>
+            </div>
+            <div class="flex items-center px-4 py-3 bg-white hover:bg-slate-50 transition">
+              <span class="w-24 shrink-0 font-semibold text-slate-600 flex items-center gap-1.5">
+                <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i> 다음글
+              </span>
+              <button type="button" id="nextPostBtn" class="text-left text-slate-700 hover:text-[#0f2c59] line-clamp-1">
+                다음 게시글이 없습니다.
+              </button>
+            </div>
+          </div>
+
+          <!-- 하단 목록으로 / 삭제 버튼 -->
+          <div class="mt-6 flex items-center justify-between">
+            <button type="button" id="deletePostBtn" onclick="deleteCurrentPost()" class="px-4 py-2 rounded-lg border border-red-200 text-red-600 text-sm font-medium hover:bg-red-50 transition">
+              <i class="fa-solid fa-trash-can mr-1"></i> 삭제
+            </button>
+            <button type="button" onclick="backToList()" class="px-6 py-2.5 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition">
+              목록으로
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 4: 글쓰기 폼 뷰 (Write View - localStorage 로컬 테스트 지원)
+             =============================================================== -->
+        <div id="boardWriteView" class="hidden animate-fade-in">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-5 text-xs sm:text-sm text-amber-900 flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-info mt-0.5 text-amber-600"></i>
+            <div>
+              <strong>GitHub Pages 정적 호스팅 안내:</strong> 현재 작성하는 게시물은 사용 중인 브라우저(<code>localStorage</code>)에 임시 저장되어 화면과 기능을 즉시 테스트할 수 있습니다. 모든 방문자에게 영구 공개하려면 <code>index.html</code> 하단의 <code>INITIAL_POSTS</code> 배열에 데이터를 추가해 커밋하세요.
+            </div>
+          </div>
+
+          <form id="writePostForm" onsubmit="submitNewPost(event)" class="border-t-2 border-[#0f2c59] bg-white">
+            <div class="divide-y divide-slate-200 border-b border-slate-200">
+              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-center gap-2">
+                <label for="postCategory" class="text-sm font-semibold text-slate-700">게시판 구분</label>
+                <div class="sm:col-span-3">
+                  <select id="postCategory" class="w-full sm:w-60 px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59]">
+                    <option value="notice">공지사항</option>
+                    <option value="press">보도자료</option>
+                    <option value="archive">자료실</option>
+                    <option value="forms">서식다운로드</option>
+                    <option value="faq">FAQ</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-center gap-2">
+                <label for="postAuthor" class="text-sm font-semibold text-slate-700">작성자 <span class="text-red-500">*</span></label>
+                <div class="sm:col-span-3 flex flex-wrap items-center gap-4">
+                  <input type="text" id="postAuthor" required value="사무국 관리자" class="w-full sm:w-60 px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59]" />
+                  <label class="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+                    <input type="checkbox" id="postIsNotice" class="rounded border-slate-300 text-[#0f2c59] focus:ring-[#0f2c59]" />
+                    <span>상단 공지 고정</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-center gap-2">
+                <label for="postTitle" class="text-sm font-semibold text-slate-700">제목 <span class="text-red-500">*</span></label>
+                <div class="sm:col-span-3">
+                  <input type="text" id="postTitle" required placeholder="게시글 제목을 입력하세요" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-center gap-2">
+                <label for="postAttachment" class="text-sm font-semibold text-slate-700">첨부파일명 (선택)</label>
+                <div class="sm:col-span-3">
+                  <input type="text" id="postAttachment" placeholder="예: 2026년_사업안내서.pdf (파일명 입력 시 첨부 아이콘 표시)" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 py-3.5 px-4 items-start gap-2">
+                <label for="postContent" class="text-sm font-semibold text-slate-700 pt-2">내용 <span class="text-red-500">*</span></label>
+                <div class="sm:col-span-3">
+                  <textarea id="postContent" rows="8" required placeholder="게시글 본문 내용을 입력하세요" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0f2c59] leading-relaxed"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-end gap-2">
+              <button type="button" onclick="backToList()" class="px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition">
+                취소
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition">
+                등록하기
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       5. 푸터 (Footer)
+       ※ 기관 주소, 전화번호, Copyright 등은 아래 영역에서 수정하세요.
+       ===================================================================== -->
+  <footer class="bg-slate-900 text-slate-300 mt-16">
+    <!-- 푸터 상단 정책 링크 & 관련기관 셀렉트박스 -->
+    <div class="border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm">
+          <button type="button" onclick="showToast('개인정보처리방침 안내 페이지입니다.')" class="text-white font-semibold hover:text-blue-400 transition">개인정보처리방침</button>
+          <span class="text-slate-700">|</span>
+          <button type="button" onclick="showToast('이용약관 안내 페이지입니다.')" class="hover:text-white transition">이용약관</button>
+          <span class="text-slate-700">|</span>
+          <button type="button" onclick="showToast('본 사이트에 게시된 이메일 주소의 자동 수집을 거부합니다.')" class="hover:text-white transition">이메일무단수집거부</button>
+          <span class="text-slate-700">|</span>
+          <button type="button" onclick="switchTopMenu('기관소개', '찾아오시는 길')" class="hover:text-white transition">찾아오시는 길</button>
+        </div>
+
+        <!-- 관련기관 바로가기 드롭다운 -->
+        <div class="w-full sm:w-auto">
+          <select aria-label="관련기관 바로가기" onchange="if(this.value) { window.open(this.value, '_blank'); this.value=''; }" class="w-full sm:w-56 px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-blue-500">
+            <option value="">관련기관 바로가기</option>
+            <option value="https://www.gov.kr">대한민국 정부24</option>
+            <option value="https://www.kats.go.kr">국가기술표준원</option>
+            <option value="https://www.data.go.kr">공공데이터포털</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- [수정 포인트 2] 푸터 하단 기관 정보 및 저작권 표기 -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 text-xs sm:text-sm text-slate-400">
+          <p class="text-base font-bold text-white">한국표준정보협회</p>
+          <p>
+            (06134) 서울특별시 강남구 테헤란로 123, 표준회관 5층 &nbsp;|&nbsp;
+            사업자등록번호: 120-82-00000
+          </p>
+          <p>
+            대표전화: 02-1234-5678 &nbsp;|&nbsp;
+            팩스: 02-1234-5679 &nbsp;|&nbsp;
+            이메일: info@example.or.kr
+          </p>
+          <p class="pt-2 text-xs text-slate-500">
+            COPYRIGHT &copy; 2026 KOREA STANDARD INFORMATION ASSOCIATION. ALL RIGHTS RESERVED.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs text-slate-400 bg-slate-800/70 px-4 py-3 rounded-xl border border-slate-800">
+          <i class="fa-solid fa-shield-halved text-blue-400 text-lg"></i>
+          <div>
+            <p class="text-slate-200 font-medium">표준 웹 접근성 및 반응형 준수</p>
+            <p class="text-[11px] text-slate-500">PC · 태블릿 · 모바일 최적화 지원</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       6. 모달 및 토스트 알림 컴포넌트 (alert() 대체 커스텀 UI)
+       ===================================================================== -->
+  <!-- 관리자 로그인 안내 모달 -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl animate-fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="text-lg font-bold text-[#0f2c59] flex items-center gap-2">
+          <i class="fa-solid fa-user-shield"></i> 관리자 로그인 안내
+        </h3>
+        <button type="button" onclick="closeModal('loginModal')" class="text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="py-4 space-y-3 text-sm text-slate-600">
+        <p>
+          현재 홈페이지는 <strong>GitHub Pages 정적 웹호스팅</strong> 환경으로 구성되어 있습니다.
+        </p>
+        <div class="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs space-y-1.5 text-slate-700">
+          <p><strong>1. 임시 테스트:</strong> 우측 하단 <code>[글쓰기 (테스트)]</code> 버튼으로 바로 게시물을 등록해 볼 수 있습니다.</p>
+          <p><strong>2. 영구 게시물 반영:</strong> GitHub 저장소의 <code>index.html</code> 파일 내 <code>INITIAL_POSTS</code> 항목을 수정하면 모든 방문자에게 반영됩니다.</p>
+        </div>
+      </div>
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="closeModal('loginModal')" class="px-4 py-2 rounded-lg bg-[#0f2c59] text-white text-sm font-medium hover:bg-blue-900 transition">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사이트맵 모달 -->
+  <div id="sitemapModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl animate-fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="text-lg font-bold text-[#0f2c59] flex items-center gap-2">
+          <i class="fa-solid fa-sitemap"></i> 전체 메뉴 (사이트맵)
+        </h3>
+        <button type="button" onclick="closeModal('sitemapModal')" class="text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="py-5 grid grid-cols-2 sm:grid-cols-3 gap-5 text-sm">
+        <div>
+          <h4 class="font-bold text-[#0f2c59] border-b border-slate-200 pb-1.5 mb-2">기관소개</h4>
+          <ul class="space-y-1.5 text-slate-600">
+            <li><button type="button" onclick="switchTopMenu('기관소개', '인사말'); closeModal('sitemapModal');" class="hover:text-blue-700">인사말</button></li>
+            <li><button type="button" onclick="switchTopMenu('기관소개', '조직도 및 연혁'); closeModal('sitemapModal');" class="hover:text-blue-700">조직도 및 연혁</button></li>
+            <li><button type="button" onclick="switchTopMenu('기관소개', '찾아오시는 길'); closeModal('sitemapModal');" class="hover:text-blue-700">찾아오시는 길</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-[#0f2c59] border-b border-slate-200 pb-1.5 mb-2">주요사업</h4>
+          <ul class="space-y-1.5 text-slate-600">
+            <li><button type="button" onclick="switchTopMenu('주요사업', '정책연구·지원'); closeModal('sitemapModal');" class="hover:text-blue-700">정책연구·지원</button></li>
+            <li><button type="button" onclick="switchTopMenu('주요사업', '교육 및 세미나'); closeModal('sitemapModal');" class="hover:text-blue-700">교육 및 세미나</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-[#0f2c59] border-b border-slate-200 pb-1.5 mb-2">알림마당 (게시판)</h4>
+          <ul class="space-y-1.5 text-slate-600">
+            <li><button type="button" onclick="switchCategory('notice'); closeModal('sitemapModal');" class="hover:text-blue-700 font-semibold text-blue-800">공지사항</button></li>
+            <li><button type="button" onclick="switchCategory('press'); closeModal('sitemapModal');" class="hover:text-blue-700">보도자료</button></li>
+            <li><button type="button" onclick="switchCategory('archive'); closeModal('sitemapModal');" class="hover:text-blue-700">자료실</button></li>
+            <li><button type="button" onclick="switchCategory('forms'); closeModal('sitemapModal');" class="hover:text-blue-700">서식다운로드</button></li>
+            <li><button type="button" onclick="switchCategory('faq'); closeModal('sitemapModal');" class="hover:text-blue-700">FAQ</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 하단 토스트 메시지 박스 -->
+  <div id="toastMessage" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm px-5 py-3 rounded-xl shadow-lg flex items-center gap-2.5 animate-fade-in">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastText">알림 메시지</span>
+  </div>
+
+  <!-- =====================================================================
+       7. JavaScript 데이터 및 게시판 제어 로직
+       ===================================================================== -->
+  <script>
+    /**
+     * [수정 포인트 3] 초기 게시글 목록 데이터 (INITIAL_POSTS)
+     * - GitHub Pages에 영구적으로 표시할 공지사항, 자료실, 보도자료 글을 아래 배열에 추가/수정하세요.
+     * - category 값: 'notice'(공지사항), 'press'(보도자료), 'archive'(자료실), 'forms'(서식다운로드), 'faq'(FAQ)
+     */
+    const INITIAL_POSTS = [
+      {
+        id: 1012,
+        category: 'notice',
+        isNotice: true,
+        isNew: true,
+        title: '[필독] 2026년도 하반기 정기 표준화 지원사업 및 회원사 모집 공고',
+        author: '기획운영팀',
+        date: '2026-12-05',
+        views: 428,
+        commentCount: 3,
+        attachment: '2026_하반기_지원사업_공고문.pdf',
+        content: `안녕하세요. 한국표준정보협회 기획운영팀입니다.\n\n2026년도 하반기 정기 표준화 지원사업 및 신규 회원사 모집 일정을 아래와 같이 공고합니다.\n\n1. 신청 기간: 2026년 12월 5일(금) ~ 12월 26일(금) 18:00까지\n2. 지원 대상: 국내 중소·중견기업 및 유관 연구기관\n3. 접수 방법: 서식다운로드 게시판에서 신청서를 내려받아 작성 후 대표 이메일(info@example.or.kr) 제출\n\n자세한 세부 지침은 상단 첨부파일을 확인해 주시기 바랍니다.`
+      },
+      {
+        id: 1011,
+        category: 'notice',
+        isNotice: true,
+        isNew: false,
+        title: '홈페이지 시스템 정기 점검 및 게시판 개편 안내 (12월 15일 야간)',
+        author: '정보화지원실',
+        date: '2026-11-28',
+        views: 315,
+        commentCount: 0,
+        attachment: '',
+        content: `보다 안정적인 정보 제공을 위해 홈페이지 시스템 정기 점검을 실시합니다.\n\n- 점검 일시: 2026년 12월 15일(화) 22:00 ~ 24:00 (2시간)\n- 점검 내용: 통합 게시판 검색 속도 최적화 및 보안 인증서 갱신\n\n점검 시간 동안 일시적으로 접속이 원활하지 않을 수 있으니 양해 부탁드립니다.`
+      },
+      {
+        id: 1010,
+        category: 'notice',
+        isNotice: false,
+        isNew: true,
+        title: '2026 제14회 산업표준 및 데이터 거버넌스 정책 세미나 개최 안내',
+        author: '정책연구실',
+        date: '2026-12-07',
+        views: 152,
+        commentCount: 2,
+        attachment: '제14회_정책세미나_프로그램북.pdf',
+        content: `산·학·연 전문가들과 함께 최신 표준화 동향을 공유하는 정책 세미나를 개최합니다.\n\n- 일시: 2026년 12월 18일(금) 14:00 ~ 17:30\n- 장소: 서울 코엑스 컨퍼런스룸 301호\n- 참가비: 무료 (사전 등록 필수)`
+      },
+      {
+        id: 1009,
+        category: 'notice',
+        isNotice: false,
+        isNew: false,
+        title: '하반기 실무자 역량 강화 온라인 교육과정 수료증 발급 안내',
+        author: '교육연수팀',
+        date: '2026-11-20',
+        views: 289,
+        commentCount: 1,
+        attachment: '수료증_발급_매뉴얼.pdf',
+        content: `2026년 하반기 실무자 역량 강화 과정을 수료하신 교육생분들께 수료증 발급 절차를 안내해 드립니다.\n첨부된 발급 매뉴얼을 참고하시어 기한 내에 출력하시기 바랍니다.`
+      },
+      {
+        id: 1008,
+        category: 'notice',
+        isNotice: false,
+        isNew: false,
+        title: '유관기관 합동 기술교류회 참석 수요조사 실시',
+        author: '대외협력팀',
+        date: '2026-11-11',
+        views: 194,
+        commentCount: 0,
+        attachment: '',
+        content: `유관기관 합동 기술교류회 개최에 앞서 회원사 및 관계자 여러분의 참석 수요조사를 진행합니다.`
+      },
+      {
+        id: 1007,
+        category: 'notice',
+        isNotice: false,
+        isNew: false,
+        title: '2026년도 3분기 주요 사업 추진 실적 및 예산 집행 현황 공개',
+        author: '경영지원팀',
+        date: '2026-10-30',
+        views: 241,
+        commentCount: 0,
+        attachment: '2026_3분기_추진실적_보고서.pdf',
+        content: `투명한 기관 운영을 위해 2026년도 3분기 주요 사업 추진 실적 및 예산 집행 내역을 붙임과 같이 공개합니다.`
+      },
+      {
+        id: 1006,
+        category: 'press',
+        isNotice: false,
+        isNew: true,
+        title: '[보도자료] 한국표준정보협회, 차세대 디지털 표준 가이드라인 발간',
+        author: '홍보협력실',
+        date: '2026-12-04',
+        views: 187,
+        commentCount: 0,
+        attachment: '보도자료_디지털표준가이드라인.hwp',
+        content: `한국표준정보협회는 산업 현장에서 즉시 적용 가능한 '차세대 디지털 표준 가이드라인 2.0'을 공식 발간했다고 밝혔다.`
+      },
+      {
+        id: 1005,
+        category: 'press',
+        isNotice: false,
+        isNew: false,
+        title: '[보도자료] 국내 주요 연구기관과 데이터 상호운용성 협약(MOU) 체결',
+        author: '홍보협력실',
+        date: '2026-11-15',
+        views: 210,
+        commentCount: 0,
+        attachment: '',
+        content: `한국표준정보협회는 지난 15일 본회 대회의실에서 주요 국책·민간 연구기관과 표준 데이터 상호운용성 강화를 위한 업무협약을 체결했다.`
+      },
+      {
+        id: 1004,
+        category: 'archive',
+        isNotice: false,
+        isNew: true,
+        title: '[연구보고서] 2026 국내외 표준화 정책 동향 및 시사점 종합 분석',
+        author: '정책연구실',
+        date: '2026-12-02',
+        views: 342,
+        commentCount: 4,
+        attachment: '2026_표준화정책동향_연구보고서.pdf',
+        content: `본 보고서는 주요 선진국의 최신 기술 표준화 정책과 국내 산업계의 대응 전략을 심층 분석한 자료입니다.`
+      },
+      {
+        id: 1003,
+        category: 'archive',
+        isNotice: false,
+        isNew: false,
+        title: '[가이드북] 공공·민간 정보시스템 구축 표준 점검표 (Ver 3.1)',
+        author: '표준기술팀',
+        date: '2026-11-08',
+        views: 512,
+        commentCount: 2,
+        attachment: '정보시스템_표준점검표_v3.1.xlsx',
+        content: `정보시스템 기획 및 감리 단계에서 활용할 수 있는 표준 항목별 체크리스트입니다.`
+      },
+      {
+        id: 1002,
+        category: 'forms',
+        isNotice: false,
+        isNew: false,
+        title: '[서식] 정회원 가입신청서 및 기관 현황표 (2026년 개정판)',
+        author: '기획운영팀',
+        date: '2026-10-15',
+        views: 620,
+        commentCount: 0,
+        attachment: '정회원_가입신청서_양식.hwp',
+        content: `협회 정회원 가입을 희망하는 기관 및 기업을 위한 공식 가입신청서 및 제출 서류 목록 양식입니다.`
+      },
+      {
+        id: 1001,
+        category: 'faq',
+        isNotice: false,
+        isNew: false,
+        title: '[FAQ] 자료실 게시물 다운로드 및 인용 표기 기준은 어떻게 되나요?',
+        author: '사무국 관리자',
+        date: '2026-10-01',
+        views: 495,
+        commentCount: 0,
+        attachment: '',
+        content: `Q. 자료실에 등록된 보고서와 가이드북을 외부 발표 자료에 인용할 수 있나요?\n\nA. 네, 출처(한국표준정보협회 발행 연도 및 보고서명)를 명확히 표기하시면 연구·교육·비영리 목적으로 자유롭게 활용하실 수 있습니다.`
+      }
+    ];
+
+    // 카테고리 메타 정보 정의
+    const CATEGORY_META = {
+      notice: {
+        parent: '알림마당',
+        title: '공지사항',
+        subtitle: '협회의 주요 공지 및 사업 안내 게시물을 확인하실 수 있습니다.'
+      },
+      press: {
+        parent: '알림마당',
+        title: '보도자료',
+        subtitle: '언론에 배포된 기관의 공식 보도자료 및 주요 활동 소식입니다.'
+      },
+      archive: {
+        parent: '알림마당',
+        title: '자료실',
+        subtitle: '정책 연구보고서, 기술 가이드라인, 세미나 발표자료를 제공합니다.'
+      },
+      forms: {
+        parent: '알림마당',
+        title: '서식다운로드',
+        subtitle: '회원 가입, 사업 신청, 증명서 발급 등에 필요한 표준 서식입니다.'
+      },
+      faq: {
+        parent: '알림마당',
+        title: 'FAQ',
+        subtitle: '자주 묻는 질문과 답변을 통해 궁금한 사항을 빠르게 해결하세요.'
+      }
+    };
+
+    // 로컬 스토리지 키
+    const STORAGE_KEY = 'kr_institution_bbs_posts_v1';
+
+    // 애플리케이션 상태 변수
+    let posts = [];
+    let currentCategory = 'notice';
+    let currentSearchType = 'all';
+    let currentSearchKeyword = '';
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 8;
+    let currentViewingPostId = null;
+
+    // 초기화 실행
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPostsFromStorage();
+      renderBoard();
+    });
+
+    // 저장소에서 데이터 불러오기
+    function loadPostsFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          posts = JSON.parse(saved);
+        } else {
+          posts = [...INITIAL_POSTS];
+          savePostsToStorage();
+        }
+      } catch (e) {
+        posts = [...INITIAL_POSTS];
+      }
+    }
+
+    function savePostsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      } catch (e) {
+        console.warn('로컬 스토리지 저장 실패:', e);
+      }
+    }
+
+    // 초기 샘플 데이터 복원
+    function resetLocalPosts() {
+      posts = [...INITIAL_POSTS];
+      savePostsToStorage();
+      currentPage = 1;
+      currentSearchKeyword = '';
+      document.getElementById('searchKeyword').value = '';
+      document.getElementById('resetSearchBtn').classList.add('hidden');
+      renderBoard();
+      showToast('초기 샘플 게시글 목록으로 복원되었습니다.');
+    }
+
+    // 홈으로 초기화
+    function resetToHome() {
+      switchCategory('notice');
+    }
+
+    // 좌측 LNB 및 카테고리 전환
+    function switchCategory(categoryKey) {
+      currentCategory = categoryKey;
+      currentPage = 1;
+      currentSearchKeyword = '';
+      document.getElementById('searchKeyword').value = '';
+      document.getElementById('resetSearchBtn').classList.add('hidden');
+
+      const meta = CATEGORY_META[categoryKey] || CATEGORY_META.notice;
+
+      // 배너 및 브레드크럼, 본문 타이틀 갱신
+      document.getElementById('bannerSectionTitle').textContent = meta.parent;
+      document.getElementById('breadcrumbParent').textContent = meta.parent;
+      document.getElementById('breadcrumbCurrent').textContent = meta.title;
+      document.getElementById('lnbMainTitle').textContent = meta.parent;
+      document.getElementById('contentPageTitle').textContent = meta.title;
+      document.getElementById('contentPageSubtitle').textContent = meta.subtitle;
+
+      // LNB 활성화 스타일 업데이트
+      document.querySelectorAll('.lnb-item').forEach((btn) => {
+        const isActive = btn.dataset.lnb === categoryKey;
+        if (isActive) {
+          btn.className = 'lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-bold text-[#0f2c59] bg-blue-50/70 border-l-4 border-[#0f2c59] transition';
+          btn.querySelector('i').className = 'fa-solid fa-chevron-right text-xs text-[#0f2c59]';
+        } else {
+          btn.className = 'lnb-item w-full flex items-center justify-between px-5 py-3.5 text-left text-[15px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0f2c59] transition';
+          btn.querySelector('i').className = 'fa-solid fa-chevron-right text-xs text-slate-400';
+        }
+      });
+
+      // 상단 GNB 활성화 스타일 업데이트
+      updateGnbActiveState(categoryKey);
+
+      // 뷰 전환 (목록 뷰 표시)
+      showOnlyView('boardListView');
+      renderBoard();
+    }
+
+    // 기관소개 / 주요사업 등 정적 안내 메뉴 전환
+    function switchTopMenu(sectionName, subTitle) {
+      document.getElementById('bannerSectionTitle').textContent = sectionName;
+      document.getElementById('breadcrumbParent').textContent = sectionName;
+      document.getElementById('breadcrumbCurrent').textContent = subTitle;
+      document.getElementById('contentPageTitle').textContent = subTitle;
+      document.getElementById('contentPageSubtitle').textContent = `${sectionName} > ${subTitle} 상세 안내입니다.`;
+
+      document.getElementById('staticBadge').textContent = sectionName;
+      document.getElementById('staticHeading').textContent = subTitle;
+
+      updateGnbActiveState('');
+      showOnlyView('staticInfoView');
+    }
+
+    function updateGnbActiveState(activeKey) {
+      document.querySelectorAll('.gnb-btn').forEach((btn) => {
+        if (btn.dataset.gnb && btn.dataset.gnb === activeKey) {
+          btn.className = 'gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-bold text-[#0f2c59] bg-blue-50/80 transition';
+        } else {
+          btn.className = 'gnb-btn px-4 py-2.5 rounded-lg text-[16px] font-semibold text-slate-700 hover:text-[#0f2c59] hover:bg-slate-50 transition';
+        }
+      });
+    }
+
+    function showOnlyView(viewId) {
+      ['staticInfoView', 'boardListView', 'boardDetailView', 'boardWriteView'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    // 검색 처리
+    function handleSearch(event) {
+      event.preventDefault();
+      currentSearchType = document.getElementById('searchType').value;
+      currentSearchKeyword = document.getElementById('searchKeyword').value.trim();
+      currentPage = 1;
+
+      const resetBtn = document.getElementById('resetSearchBtn');
+      if (currentSearchKeyword) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+      renderBoard();
+    }
+
+    function resetSearch() {
+      currentSearchKeyword = '';
+      document.getElementById('searchKeyword').value = '';
+      document.getElementById('resetSearchBtn').classList.add('hidden');
+      currentPage = 1;
+      renderBoard();
+    }
+
+    // 현재 카테고리와 검색 조건에 맞는 게시글 필터링 및 정렬
+    function getFilteredPosts() {
+      const keyword = currentSearchKeyword.toLowerCase();
+
+      const filtered = posts.filter((post) => {
+        if (post.category !== currentCategory) return false;
+        if (!keyword) return true;
+
+        if (currentSearchType === 'title') {
+          return post.title.toLowerCase().includes(keyword);
+        } else if (currentSearchType === 'content') {
+          return post.content.toLowerCase().includes(keyword);
+        } else if (currentSearchType === 'author') {
+          return post.author.toLowerCase().includes(keyword);
+        } else {
+          return (
+            post.title.toLowerCase().includes(keyword) ||
+            post.content.toLowerCase().includes(keyword) ||
+            post.author.toLowerCase().includes(keyword)
+          );
+        }
+      });
+
+      // 공지글 상단 고정 후 최신 번호순 정렬
+      return filtered.sort((a, b) => {
+        if (a.isNotice !== b.isNotice) return a.isNotice ? -1 : 1;
+        return b.id - a.id;
+      });
+    }
+
+    // 게시판 테이블 및 페이지네이션 렌더링
+    function renderBoard() {
+      const filtered = getFilteredPosts();
+      const totalCount = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
+
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      document.getElementById('totalCountText').textContent = totalCount;
+      document.getElementById('currentPageText').textContent = currentPage;
+      document.getElementById('totalPageText').textContent = totalPages;
+
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+      const tbody = document.getElementById('boardTableBody');
+      tbody.innerHTML = '';
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-16 text-center text-slate-400">
+              <i class="fa-regular fa-folder-open text-3xl mb-2 block"></i>
+              등록된 게시물이 없거나 검색 결과가 없습니다.
+            </td>
+          </tr>
+        `;
+      } else {
+        // 일반 글 번호 계산용
+        const nonNoticeList = filtered.filter((p) => !p.isNotice);
+
+        pageItems.forEach((post) => {
+          const tr = document.createElement('tr');
+          tr.className = post.isNotice
+            ? 'bg-blue-50/40 hover:bg-blue-50/80 transition cursor-pointer'
+            : 'hover:bg-slate-50 transition cursor-pointer';
+          tr.onclick = () => openPostDetail(post.id);
+
+          // 번호 또는 공지 배지
+          let numCell = '';
+          if (post.isNotice) {
+            numCell = `<span class="inline-block px-2 py-0.5 rounded bg-[#0f2c59] text-white text-xs font-bold">공지</span>`;
+          } else {
+            const idxInNonNotice = nonNoticeList.findIndex((item) => item.id === post.id);
+            const displayNum = nonNoticeList.length - idxInNonNotice;
+            numCell = `<span class="text-slate-500">${displayNum}</span>`;
+          }
+
+          // 새글(N) 배지 & 댓글수
+          const newBadge = post.isNew
+            ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-xs bg-red-500 text-white text-[10px] font-bold ml-1.5 shrink-0">N</span>`
+            : '';
+          const commentBadge = post.commentCount > 0
+            ? `<span class="text-blue-700 font-semibold text-xs ml-1.5">[${post.commentCount}]</span>`
+            : '';
+
+          // 첨부파일 아이콘
+          const fileIcon = post.attachment
+            ? `<i class="fa-solid fa-paperclip text-slate-500" title="${escapeHtml(post.attachment)}"></i>`
+            : `<span class="text-slate-300">-</span>`;
+
+          tr.innerHTML = `
+            <td class="py-3.5 px-3 text-center whitespace-nowrap">${numCell}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center">
+                <span class="${post.isNotice ? 'font-bold text-slate-900' : 'font-medium text-slate-800'} hover:text-[#0f2c59] line-clamp-1">
+                  ${escapeHtml(post.title)}
+                </span>
+                ${commentBadge}
+                ${newBadge}
+              </div>
+              <div class="mt-1 flex items-center gap-3 text-xs text-slate-400 md:hidden">
+                <span>${escapeHtml(post.author)}</span>
+                <span>조회 ${post.views}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-3 text-center hidden sm:table-cell">${fileIcon}</td>
+            <td class="py-3.5 px-3 text-center text-slate-600 hidden md:table-cell whitespace-nowrap">${escapeHtml(post.author)}</td>
+            <td class="py-3.5 px-3 text-center text-slate-500 text-xs sm:text-sm whitespace-nowrap">${escapeHtml(post.date)}</td>
+            <td class="py-3.5 px-3 text-center text-slate-500 hidden sm:table-cell whitespace-nowrap">${post.views}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderPagination(totalPages);
+    }
+
+    // 페이지네이션 렌더링
+    function renderPagination(totalPages) {
+      const container = document.getElementById('paginationContainer');
+      container.innerHTML = '';
+
+      const createBtn = (label, targetPage, disabled, active) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerHTML = label;
+        btn.disabled = disabled;
+
+        if (active) {
+          btn.className = 'w-9 h-9 rounded-lg bg-[#0f2c59] text-white text-sm font-bold shadow-xs';
+        } else if (disabled) {
+          btn.className = 'w-9 h-9 rounded-lg border border-slate-200 text-slate-300 text-sm cursor-not-allowed';
+        } else {
+          btn.className = 'w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-700 text-sm hover:bg-slate-50 hover:border-slate-300 transition';
+          btn.onclick = () => {
+            currentPage = targetPage;
+            renderBoard();
+          };
+        }
+        li.appendChild(btn);
+        return li;
+      };
+
+      container.appendChild(createBtn('<i class="fa-solid fa-angles-left text-xs"></i>', 1, currentPage === 1, false));
+      container.appendChild(createBtn('<i class="fa-solid fa-chevron-left text-xs"></i>', currentPage - 1, currentPage === 1, false));
+
+      for (let i = 1; i <= totalPages; i++) {
+        container.appendChild(createBtn(String(i), i, false, i === currentPage));
+      }
+
+      container.appendChild(createBtn('<i class="fa-solid fa-chevron-right text-xs"></i>', currentPage + 1, currentPage === totalPages, false));
+      container.appendChild(createBtn('<i class="fa-solid fa-angles-right text-xs"></i>', totalPages, currentPage === totalPages, false));
+    }
+
+    // 게시글 상세 보기 열기
+    function openPostDetail(postId) {
+      const postIndex = posts.findIndex((p) => p.id === postId);
+      if (postIndex === -1) return;
+
+      // 조회수 증가 및 저장
+      posts[postIndex].views += 1;
+      savePostsToStorage();
+
+      const post = posts[postIndex];
+      currentViewingPostId = post.id;
+
+      const meta = CATEGORY_META[post.category] || CATEGORY_META.notice;
+      document.getElementById('detailCategoryTag').textContent = meta.title;
+      document.getElementById('detailTitle').textContent = post.title;
+      document.getElementById('detailAuthor').textContent = post.author;
+      document.getElementById('detailDate').textContent = post.date;
+      document.getElementById('detailViews').textContent = post.views;
+      document.getElementById('detailContent').textContent = post.content;
+
+      const noticeBadge = document.getElementById('detailBadge');
+      if (post.isNotice) {
+        noticeBadge.classList.remove('hidden');
+      } else {
+        noticeBadge.classList.add('hidden');
+      }
+
+      const attachBox = document.getElementById('detailAttachmentBox');
+      if (post.attachment) {
+        attachBox.classList.remove('hidden');
+        document.getElementById('detailFileName').textContent = post.attachment;
+      } else {
+        attachBox.classList.add('hidden');
+      }
+
+      // 이전글 / 다음글 연결 (현재 카테고리 내 정렬 순서 기준)
+      const list = getFilteredPosts();
+      const idxInList = list.findIndex((p) => p.id === post.id);
+      const prevPost = idxInList > 0 ? list[idxInList - 1] : null;
+      const nextPost = idxInList < list.length - 1 ? list[idxInList + 1] : null;
+
+      const prevBtn = document.getElementById('prevPostBtn');
+      if (prevPost) {
+        prevBtn.textContent = prevPost.title;
+        prevBtn.disabled = false;
+        prevBtn.onclick = () => openPostDetail(prevPost.id);
+      } else {
+        prevBtn.textContent = '이전 게시글이 없습니다.';
+        prevBtn.disabled = true;
+        prevBtn.onclick = null;
+      }
+
+      const nextBtn = document.getElementById('nextPostBtn');
+      if (nextPost) {
+        nextBtn.textContent = nextPost.title;
+        nextBtn.disabled = false;
+        nextBtn.onclick = () => openPostDetail(nextPost.id);
+      } else {
+        nextBtn.textContent = '다음 게시글이 없습니다.';
+        nextBtn.disabled = true;
+        nextBtn.onclick = null;
+      }
+
+      showOnlyView('boardDetailView');
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+
+    function backToList() {
+      showOnlyView('boardListView');
+      renderBoard();
+    }
+
+    // 현재 보고 있는 게시글 삭제 (로컬 테스트용)
+    function deleteCurrentPost() {
+      if (!currentViewingPostId) return;
+      posts = posts.filter((p) => p.id !== currentViewingPostId);
+      savePostsToStorage();
+      showToast('게시글이 삭제되었습니다.');
+      backToList();
+    }
+
+    // 글쓰기 뷰 열기
+    function openWriteView() {
+      document.getElementById('postCategory').value = currentCategory;
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postAttachment').value = '';
+      document.getElementById('postContent').value = '';
+      document.getElementById('postIsNotice').checked = false;
+      showOnlyView('boardWriteView');
+    }
+
+    // 새 게시글 등록
+    function submitNewPost(event) {
+      event.preventDefault();
+
+      const category = document.getElementById('postCategory').value;
+      const author = document.getElementById('postAuthor').value.trim() || '관리자';
+      const title = document.getElementById('postTitle').value.trim();
+      const attachment = document.getElementById('postAttachment').value.trim();
+      const content = document.getElementById('postContent').value.trim();
+      const isNotice = document.getElementById('postIsNotice').checked;
+
+      if (!title || !content) return;
+
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+
+      const maxId = posts.reduce((max, p) => Math.max(max, p.id), 1000);
+      const newPost = {
+        id: maxId + 1,
+        category,
+        isNotice,
+        isNew: true,
+        title,
+        author,
+        date: `${yyyy}-${mm}-${dd}`,
+        views: 1,
+        commentCount: 0,
+        attachment,
+        content
+      };
+
+      posts.unshift(newPost);
+      savePostsToStorage();
+
+      showToast('새 게시글이 등록되었습니다.');
+      switchCategory(category);
+    }
+
+    // 첨부파일 다운로드 시뮬레이션
+    function simulateDownload() {
+      const fileName = document.getElementById('detailFileName').textContent;
+      showToast(`'${fileName}' 파일 다운로드를 시작합니다. (실제 파일은 저장소 업로드 후 경로 연결)`);
+    }
+
+    // 모바일 메뉴 토글
+    function toggleMobileMenu() {
+      const panel = document.getElementById('mobileMenuPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    // 모달 열기 / 닫기
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    // 토스트 알림 표시
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastMessage');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // XSS 방지용 이스케이프 유틸
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
